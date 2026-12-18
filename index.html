@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gourab Karmakar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <!--
+    Stage 1: Full-Viewport Opening Intro Overlay.
+    When someone opens the portfolio website, #brandLogo plays the choreographed
+    Frostfalcon -> Go. -> Gourab Karmakar reveal here, then smoothly FLIP-docks
+    into #navbarLogoSlot in the top navigation bar.
+  -->
+  <div class="intro-stage" id="introStage" aria-hidden="true">
+    <div class="intro-ambient" aria-hidden="true"></div>
+    <div class="intro-logo-wrap" id="introLogoWrap">
+      <!-- JavaScript moves the single navbar SVG here only when an intro can play. -->
+
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar (becomes visible as the logo settles into #navbarLogoSlot) -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <!-- Default static logo; the same SVG is moved for the animated intro. -->
+      <a
+        href="#top"
+        class="navbar-logo-slot"
+        id="navbarLogoSlot"
+        aria-label="Go. Gourab Karmakar — Back to top"
+      >
+      <svg
+        id="brandLogo"
+        class="brand-logo is-settled"
+        viewBox="8 70 488 360"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Frostfalcon — Go. Gourab Karmakar"
+      >
+        <defs>
+          <!-- Warm coral-red to vibrant orange gradient matching the brand badge -->
+          <linearGradient id="ffBadgeGrad" x1="12" y1="250" x2="358" y2="250" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F01A32" />
+            <stop offset="52%" stop-color="#F24B3D" />
+            <stop offset="100%" stop-color="#F67E3F" />
+          </linearGradient>
+
+          <!-- Soft clip for elements inside or overlapping nicely -->
+          <clipPath id="ffCircleClip">
+            <circle cx="185" cy="250" r="173" />
+          </clipPath>
+
+          <!-- Subtle shadow for the floating dot transit -->
+          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A1C34" flood-opacity="0.12" />
+          </filter>
+        </defs>
+
+        <!-- 1. Coral-Orange Circle Badge -->
+        <g id="layerCircle" class="logo-layer">
+          <circle cx="185" cy="250" r="173" fill="url(#ffBadgeGrad)" />
+        </g>
+
+        <!-- 2. Frostfalcon Geometric Crest -->
+        <g id="layerEmblem" class="logo-layer">
+          <!-- Outer left dark halo arc + inner slant -->
+          <path
+            d="M 192 90 C 122 92, 68 152, 74 226 C 78 248, 86 266, 97 280 C 83 257, 77 229, 80 201 C 86 142, 134 97, 192 94 Z"
+            fill="#171426"
+          />
+          <path
+            d="M 192 92 L 136 144 L 114 156 L 190 94 Z"
+            fill="#171426"
+          />
+
+          <!-- Top-right icy cyan crescent arc -->
+          <path
+            d="M 192 90 C 254 92, 294 140, 286 196 C 283 212, 276 226, 267 237 L 254 220 C 264 202, 265 178, 255 156 C 242 128, 217 113, 192 110 Z"
+            fill="#3B9ECA"
+          />
+
+          <!-- Right thin vertical staff & upper twin dots -->
+          <rect x="285" y="182" width="4" height="4" rx="1" fill="#171426" />
+          <rect x="285" y="193" width="4" height="4" rx="1" fill="#171426" />
+          <path d="M 286 205 L 289 205 L 288 358 L 286 364 Z" fill="#171426" />
+
+          <!-- Pointed Hood Silhouette -->
+          <polygon
+            points="184,151 273,217 228,274 184,296 140,274 96,217"
+            fill="#171426"
+          />
+
+          <!-- Hood Apex Snowflake (6-branch crisp geometric crystal) -->
+          <g transform="translate(184 173)" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round">
+            <line x1="0" y1="-10" x2="0" y2="10" />
+            <line x1="-8.66" y1="-5" x2="8.66" y2="5" />
+            <line x1="-8.66" y1="5" x2="8.66" y2="-5" />
+            <!-- Small crystalline barbs -->
+            <path d="M -2.5 -6.5 L 0 -4 L 2.5 -6.5 M -2.5 6.5 L 0 4 L 2.5 6.5" fill="none" />
+            <path d="M -6.8 -1.2 L -3.5 -2 L -4.2 -5.2 M 6.8 1.2 L 3.5 2 L 4.2 5.2" fill="none" />
+            <path d="M -4.2 5.2 L -3.5 2 L -6.8 1.2 M 4.2 -5.2 L 3.5 -2 L 6.8 -1.2" fill="none" />
+          </g>
+
+          <!-- Inner Hood Brow Chevrons -->
+          <polygon points="184,187 151,180 163,198 184,207" fill="#3FA4D0" />
+          <polygon points="184,187 217,180 205,198 184,207" fill="#F8D8D4" />
+
+          <!-- Left & Right Falcon Eyes -->
+          <path d="M 132 197 Q 152 192 170 204 Q 152 211 132 197 Z" fill="#171426" />
+          <path d="M 138 198 Q 152 195 165 203 Q 151 207 138 198 Z" fill="#FCE7E3" />
+
+          <path d="M 236 197 Q 216 192 198 204 Q 216 211 236 197 Z" fill="#171426" />
+          <path d="M 230 198 Q 216 195 203 203 Q 217 207 230 198 Z" fill="#FCE7E3" />
+
+          <!-- Central Falcon Beak & Cheek Facets -->
+          <!-- Left pale blush cheek -->
+          <polygon points="145,209 175,216 184,268 154,244" fill="#F7D5D0" />
+          <!-- Left cyan lower jaw facet -->
+          <polygon points="143,234 159,248 164,288 140,282" fill="#3FA4D0" />
+          <!-- Center beak ridge -->
+          <polygon points="175,216 184,208 193,216 184,268" fill="#171426" />
+          <polygon points="184,210 192,216 184,262" fill="#F7D5D0" />
+          <!-- Right icy cyan cheek -->
+          <polygon points="193,216 226,208 214,254 184,268" fill="#4DB0D8" />
+          <!-- Right dark shadow facet -->
+          <polygon points="226,208 265,222 232,270 214,254" fill="#171426" />
+
+          <!-- Folded Collar / Scarf Geometry -->
+          <polygon points="118,266 154,262 140,288 228,262 252,256 234,286 152,306 106,298" fill="#171426" />
+          <polygon points="94,286 144,306 238,274 268,264 252,286 154,328 112,324" fill="#F9DBD7" />
+          <!-- Dark lower collar shadow -->
+          <polygon points="104,316 154,326 242,288 224,308 144,344 98,334" fill="#171426" />
+
+          <!-- Lower-left angular wing/cape points -->
+          <polygon points="88,336 104,326 104,346" fill="#171426" />
+          <polygon points="98,342 138,340 98,390" fill="#171426" />
+
+          <!-- Diagonal Icy Cyan Sash / Blade -->
+          <polygon points="122,388 258,284 282,276 254,312 136,386" fill="#48ABD4" />
+          <path d="M 120 389 L 258 284 L 284 275" fill="none" stroke="#171426" stroke-width="2" />
+
+          <!-- Pale Cream Geometric Meander Trim along the Blade -->
+          <g transform="translate(0, 0)">
+            <polygon points="172,356 266,282 288,280 288,312 250,334" fill="#FCEAE7" stroke="#171426" stroke-width="1.8" />
+            <!-- Geometric tribal/circuit pattern inside trim -->
+            <g fill="none" stroke="#3B9ECA" stroke-width="2.1" stroke-linecap="square">
+              <polyline points="200,342 208,336 213,343 205,349" />
+              <polyline points="218,328 226,322 232,330 223,337" />
+              <polyline points="236,314 246,306 254,316 242,325" />
+              <polyline points="256,298 268,290 278,302 264,312" />
+              <line x1="230" y1="312" x2="256" y2="330" />
+              <circle cx="242" cy="306" r="1.5" fill="#171426" stroke="none" />
+              <circle cx="268" cy="304" r="1.5" fill="#171426" stroke="none" />
+            </g>
+          </g>
+
+          <!-- Lower-left twin accent dots -->
+          <rect x="228" y="352" width="4.5" height="4.5" rx="0.8" transform="rotate(-12 230 354)" fill="#171426" />
+          <rect x="234" y="364" width="4.5" height="4.5" rx="0.8" transform="rotate(-12 236 366)" fill="#171426" />
+        </g>
+
+        <!-- 3. Bold White Geometric "G" -->
+        <g id="layerG" class="logo-layer">
+          <path
+            d="M 353 226
+               L 322 226
+               C 314 214, 303 210, 290 210
+               C 265 210, 249 231, 249 264
+               C 249 298, 265 318, 291 318
+               C 310 318, 323 308, 327 288
+               L 292 288
+               L 292 258
+               L 356 258
+               L 356 270
+               C 356 318, 330 345, 289 345
+               C 246 345, 217 313, 217 264
+               C 217 215, 247 183, 290 183
+               C 322 183, 345 199, 353 226 Z"
+            fill="#FFFFFF"
+          />
+        </g>
+
+        <!-- 4. Deep Navy Geometric "o" -->
+        <g id="layerO" class="logo-layer">
+          <path
+            fill-rule="evenodd"
+            d="M 412.5 244
+               C 444.5 244, 467 263.5, 467 290.5
+               C 467 317.5, 444.5 337, 412.5 337
+               C 380.5 337, 358 317.5, 358 290.5
+               C 358 263.5, 380.5 244, 412.5 244 Z
+               M 412.5 271.5
+               C 400 271.5, 391 279.5, 391 290.5
+               C 391 301.5, 400 309.5, 412.5 309.5
+               C 425 309.5, 434 301.5, 434 290.5
+               C 434 279.5, 425 271.5, 412.5 271.5 Z"
+            fill="#0A1C34"
+          />
+        </g>
+
+        <!-- 5. Period "." (Travels from inside the G across the o!) -->
+        <g id="layerDot" class="logo-layer">
+          <circle cx="479" cy="319" r="13" fill="#0A1C34" />
+        </g>
+
+        <!-- 6. White "Gourab" (Slides & levels along the blue sash) -->
+        <g id="layerGourab" class="logo-layer">
+          <text
+            x="298"
+            y="383"
+            text-anchor="end"
+            fill="#FFFFFF"
+            font-family="'Montserrat', 'Plus Jakarta Sans', 'Arial', 'Segoe UI', system-ui, sans-serif"
+            font-weight="800"
+            font-size="24"
+            letter-spacing="0.3"
+          >Gourab</text>
+        </g>
+
+        <!-- 7. Navy "Karmakar" (Glides in from the right onto the baseline) -->
+        <g id="layerKarmakar" class="logo-layer">
+          <text
+            x="320"
+            y="383"
+            text-anchor="start"
+            fill="#0A1C34"
+            font-family="'Montserrat', 'Plus Jakarta Sans', 'Arial', 'Segoe UI', system-ui, sans-serif"
+            font-weight="800"
+            font-size="24"
+            letter-spacing="0.3"
+          >Karmakar</text>
+        </g>
+      </svg>
+      </a>
+    </div>
+  </header>
+
+  <script src="intro.js"></script>
+</body>
+</html>
