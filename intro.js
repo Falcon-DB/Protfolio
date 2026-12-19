@@ -1,13 +1,17 @@
+/**
+ * Frostfalcon "Go. Gourab Karmakar" Portfolio Intro + Navbar FLIP Dock
+ */
 (() => {
-  'use strict';
   const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)';
   const EASE_DOCK = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
   const body = document.body;
   const introStage = document.getElementById('introStage');
   const introLogoWrap = document.getElementById('introLogoWrap');
   const brandLogo = document.getElementById('brandLogo');
   const navbarLogoSlot = document.getElementById('navbarLogoSlot');
   const replayBtn = document.getElementById('replayIntroBtn');
+
   const layers = {
     circle: document.getElementById('layerCircle'),
     emblem: document.getElementById('layerEmblem'),
@@ -17,28 +21,29 @@
     gourab: document.getElementById('layerGourab'),
     karmakar: document.getElementById('layerKarmakar'),
   };
-  const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
   let activeAnimations = [];
   let pendingTimers = [];
-  let pendingFrame = null;
-  let isRunning = false;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function clearScheduled() {
-    pendingTimers.forEach(clearTimeout);
+    for (const id of pendingTimers) {
+      clearTimeout(id);
+    }
     pendingTimers = [];
-    if (pendingFrame !== null) cancelAnimationFrame(pendingFrame);
-    pendingFrame = null;
-    // Detach the active list before cancelling to avoid reentrant callbacks.
-    const old = activeAnimations;
+
+    for (const anim of activeAnimations) {
+      try {
+        anim.cancel();
+      } catch (_) {}
+    }
     activeAnimations = [];
-    old.forEach(anim => { try { anim.cancel(); } catch (_) {} });
   }
 
   function schedule(fn, delayMs) {
-    const id = setTimeout(() => {
-      if (!isRunning) return;
-      try { fn(); } catch (_) { settle(); }
-    }, delayMs);
+    const id = setTimeout(fn, delayMs);
     pendingTimers.push(id);
     return id;
   }
@@ -49,53 +54,53 @@
     return anim;
   }
 
-  function clearGeometry() {
-    if (!brandLogo) return;
-    Object.assign(brandLogo.style, { left: '', top: '', width: '', height: '', transform: '' });
-  }
-
-  // Single completion path for normal docking, reduced motion, missing APIs,
-  // interrupted transitions, and the watchdog. The navbar always gets the logo.
-  function settle() {
-    isRunning = false;
-    clearScheduled();
-    Object.values(layers).forEach(el => {
-      if (el) { el.style.opacity = '1'; el.style.transform = 'none'; }
-    });
-    if (brandLogo) {
-      brandLogo.classList.remove('is-docking');
-      brandLogo.classList.add('is-settled');
-      clearGeometry();
-      if (navbarLogoSlot) navbarLogoSlot.appendChild(brandLogo);
-    }
-    if (introStage) {
-      introStage.classList.remove('is-playing', 'is-fading');
-      introStage.classList.add('is-done');
-      introStage.setAttribute('aria-hidden', 'true');
-    }
-    body.classList.remove('intro-active');
-    body.classList.add('navbar-visible', 'content-visible');
-  }
-
   function resetToIntroStage() {
     clearScheduled();
+
     brandLogo.classList.remove('is-docking', 'is-settled');
-    clearGeometry();
+    brandLogo.style.left = '';
+    brandLogo.style.top = '';
+    brandLogo.style.width = '';
+    brandLogo.style.height = '';
+    brandLogo.style.transform = '';
     introLogoWrap.appendChild(brandLogo);
+
     body.classList.add('intro-active');
     body.classList.remove('navbar-visible', 'content-visible');
     introStage.classList.remove('is-fading', 'is-done');
     introStage.classList.add('is-playing');
-    // The decorative intro is hidden from assistive technology throughout.
-    introStage.setAttribute('aria-hidden', 'true');
-    Object.values(layers).forEach(el => { el.style.opacity = '0'; el.style.transform = ''; });
+    introStage.setAttribute('aria-hidden', 'false');
+
+    Object.values(layers).forEach((el) => {
+      el.style.opacity = '0';
+    });
     layers.emblem.style.transformOrigin = '184px 235px';
     layers.gourab.style.transformOrigin = '250px 376px';
     layers.karmakar.style.transformOrigin = '385px 376px';
   }
 
+  function dockToNavbarImmediately() {
+    clearScheduled();
+    Object.values(layers).forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    brandLogo.classList.remove('is-docking');
+    brandLogo.classList.add('is-settled');
+    navbarLogoSlot.appendChild(brandLogo);
+
+    introStage.classList.remove('is-playing', 'is-fading');
+    introStage.classList.add('is-done');
+    introStage.setAttribute('aria-hidden', 'true');
+
+    body.classList.remove('intro-active');
+    body.classList.add('navbar-visible', 'content-visible');
+    window.dispatchEvent(new CustomEvent('portfolio:dock-start'));
+    window.dispatchEvent(new CustomEvent('portfolio:logo-settled'));
+  }
+
   function playLogoChoreography() {
-    // 1. Coral-orange gradient circle sweeps in from the left
+    // 1. Gradient circle sweeps in from left
     animateLayer(
       layers.circle,
       [
@@ -105,7 +110,7 @@
       { duration: 380, delay: 0, easing: EASE_OUT_EXPO }
     );
 
-    // 2. Frostfalcon geometric crest flies in from the right & rotates upright
+    // 2. Frostfalcon geometric crest flies in from right & locks upright
     animateLayer(
       layers.emblem,
       [
@@ -116,7 +121,7 @@
       { duration: 400, delay: 150, easing: EASE_OUT_EXPO }
     );
 
-    // 3. Bold white "G" glides in from the left across the right rim of the badge
+    // 3. White "G" glides in from left
     animateLayer(
       layers.g,
       [
@@ -127,7 +132,7 @@
       { duration: 400, delay: 380, easing: EASE_OUT_EXPO }
     );
 
-    // 4a. Deep navy "o" glides in from the right
+    // 4a. Navy "o" glides in from right
     animateLayer(
       layers.o,
       [
@@ -137,7 +142,7 @@
       { duration: 380, delay: 680, easing: EASE_OUT_EXPO }
     );
 
-    // 4b. Period "." shoots out from inside the "G", crosses "o", and pops into place
+    // 4b. Period "." arcs out from inside G across o
     animateLayer(
       layers.dot,
       [
@@ -150,7 +155,7 @@
       { duration: 440, delay: 720, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
     );
 
-    // 5a. "Gourab" slides diagonally up-right along the falcon blade and levels out
+    // 5a. "Gourab" levels along the falcon sash
     animateLayer(
       layers.gourab,
       [
@@ -161,7 +166,7 @@
       { duration: 440, delay: 1020, easing: EASE_OUT_EXPO }
     );
 
-    // 5b. "Karmakar" glides in from the right onto the shared baseline
+    // 5b. "Karmakar" glides in from right
     animateLayer(
       layers.karmakar,
       [
@@ -172,84 +177,103 @@
     );
   }
 
-
   function performNavbarDock() {
-    Object.values(layers).forEach(el => {
+    Object.values(layers).forEach((el) => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
-    activeAnimations.forEach(anim => { try { anim.cancel(); } catch (_) {} });
+    for (const anim of activeAnimations) {
+      try {
+        anim.cancel();
+      } catch (_) {}
+    }
     activeAnimations = [];
+
     const first = brandLogo.getBoundingClientRect();
     const last = navbarLogoSlot.getBoundingClientRect();
-    if (![first.width, first.height, last.width, last.height].every(n => Number.isFinite(n) && n > 0)) {
-      settle();
-      return;
-    }
+
     brandLogo.classList.add('is-docking');
-    Object.assign(brandLogo.style, {
-      left: first.left + 'px', top: first.top + 'px',
-      width: first.width + 'px', height: first.height + 'px',
-    });
+    brandLogo.style.left = `${first.left}px`;
+    brandLogo.style.top = `${first.top}px`;
+    brandLogo.style.width = `${first.width}px`;
+    brandLogo.style.height = `${first.height}px`;
     body.appendChild(brandLogo);
+
     brandLogo.getBoundingClientRect();
+
+    const dx = last.left - first.left;
+    const dy = last.top - first.top;
+    const scaleX = last.width / first.width;
+    const scaleY = last.height / first.height;
 
     introStage.classList.remove('is-playing');
     introStage.classList.add('is-fading');
     body.classList.add('navbar-visible');
-    const dx = last.left - first.left;
-    const dy = last.top - first.top;
-    const sx = last.width / first.width;
-    const sy = last.height / first.height;
-    const dockAnim = brandLogo.animate([
-      { transform: 'translate3d(0px, 0px, 0) scale(1, 1)' },
-      { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(' + sx + ', ' + sy + ')' },
-    ], { duration: 860, easing: EASE_DOCK, fill: 'forwards' });
+
+    const dockAnim = brandLogo.animate(
+      [
+        { transform: 'translate3d(0px, 0px, 0) scale(1, 1)' },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scaleX}, ${scaleY})` },
+      ],
+      {
+        duration: 860,
+        easing: EASE_DOCK,
+        fill: 'forwards',
+      }
+    );
     activeAnimations.push(dockAnim);
-    schedule(() => body.classList.add('content-visible'), 80);
-    dockAnim.addEventListener('finish', settle, { once: true });
-    dockAnim.addEventListener('cancel', () => { if (isRunning) settle(); }, { once: true });
-    // A transition that never dispatches finish must not leave the page locked.
-    schedule(settle, 1100);
+
+    schedule(() => {
+      window.dispatchEvent(new CustomEvent('portfolio:dock-start'));
+      body.classList.add('content-visible');
+    }, 100);
+
+    dockAnim.addEventListener('finish', () => {
+      try {
+        dockAnim.cancel();
+      } catch (_) {}
+      brandLogo.classList.remove('is-docking');
+      brandLogo.classList.add('is-settled');
+      brandLogo.style.left = '';
+      brandLogo.style.top = '';
+      brandLogo.style.width = '';
+      brandLogo.style.height = '';
+      brandLogo.style.transform = '';
+
+      navbarLogoSlot.appendChild(brandLogo);
+
+      introStage.classList.add('is-done');
+      introStage.setAttribute('aria-hidden', 'true');
+      body.classList.remove('intro-active');
+      window.dispatchEvent(new CustomEvent('portfolio:logo-settled'));
+    });
   }
 
   function startIntroSequence() {
-    const required = [introStage, introLogoWrap, brandLogo, navbarLogoSlot, ...Object.values(layers)];
-    if (isRunning || media?.matches || document.hidden ||
-        !required.every(Boolean) || typeof requestAnimationFrame !== 'function' ||
-        typeof brandLogo?.animate !== 'function' ||
-        !Object.values(layers).every(el => typeof el?.animate === 'function')) {
-      settle();
+    if (prefersReducedMotion()) {
+      dockToNavbarImmediately();
       return;
     }
-    try {
-      resetToIntroStage();
-      isRunning = true;
-      // Overall safety timer covers failed or throttled animation frames.
-      schedule(settle, 3400);
-      pendingFrame = requestAnimationFrame(() => {
-        pendingFrame = null;
-        if (!isRunning) return;
-        try { playLogoChoreography(); schedule(performNavbarDock, 1900); }
-        catch (_) { settle(); }
-      });
-    } catch (_) { settle(); }
+
+    resetToIntroStage();
+    requestAnimationFrame(() => {
+      playLogoChoreography();
+      schedule(performNavbarDock, 1850);
+    });
   }
 
-  // Settle instead of animating toward stale geometry after a resize,
-  // when the tab is backgrounded, or if motion preferences change.
-  window.addEventListener('resize', () => { if (isRunning) settle(); });
-  document.addEventListener('visibilitychange', () => {
-    if (isRunning && document.hidden) settle();
-  });
-  const onMotionChange = event => { if (event.matches && isRunning) settle(); };
-  if (media?.addEventListener) media.addEventListener('change', onMotionChange);
-  else if (media?.addListener) media.addListener(onMotionChange);
-  replayBtn?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (isRunning) settle();
-    startIntroSequence();
-  });
-  // This script is at the end of body, after the default static navbar logo.
-  startIntroSequence();
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.AppRouter) {
+        window.AppRouter.navigate('/genesis');
+      }
+      startIntroSequence();
+    });
+  }
+
+  window.IntroController = {
+    start: startIntroSequence,
+    skip: dockToNavbarImmediately,
+  };
 })();

@@ -1,0 +1,128 @@
+/**
+ * Hero Page Controller
+ * - International UTC + IST World Clock
+ * - Responsive Mobile Drawer
+ * - Physics Telemetry & CV Download
+ * - Ambient Theme Audio Toggle
+ */
+(() => {
+  const canvas = document.getElementById('heroPhysicsCanvas');
+  const clockDisplay = document.getElementById('clockDisplay');
+  const hudCoords = document.getElementById('hudCoords');
+  const livePhiValue = document.getElementById('livePhiValue');
+  const rulerMarkerX = document.getElementById('rulerMarkerX');
+  const downloadCvBtn = document.getElementById('downloadCvBtn');
+  const audioToggleBtn = document.getElementById('audioToggleBtn');
+  const audioLabel = document.getElementById('audioLabel');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const upcomingToast = document.getElementById('upcomingToast');
+
+  let toastTimer = null;
+
+  function updateWorldClock() {
+    if (!clockDisplay) return;
+    const now = new Date();
+    const fmt = (tz) =>
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(now);
+    clockDisplay.textContent = `UTC ${fmt('UTC')} · IST ${fmt('Asia/Kolkata')}`;
+  }
+
+  updateWorldClock();
+  setInterval(updateWorldClock, 1000);
+
+  function handleTelemetry({ px, py, w, h, phi, active }) {
+    if (hudCoords) {
+      hudCoords.textContent = active
+        ? `GRAVITY PULL · X ${(px / w).toFixed(2)} · Y ${(py / h).toFixed(2)}`
+        : 'GRAVITY FIELD ACTIVE · TOUCH TO ILLUMINATE';
+    }
+    if (livePhiValue && phi !== undefined) livePhiValue.textContent = phi;
+    if (rulerMarkerX) rulerMarkerX.style.left = `${Math.max(0, Math.min(100, (px / w) * 100))}%`;
+  }
+
+  function mountPhysics() {
+    if (window.HeroPhysicsController && canvas) {
+      window.HeroPhysicsController.mount(canvas, handleTelemetry);
+    }
+  }
+
+  function downloadCV() {
+    const cvHtml = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Gourab Karmakar — Curriculum Vitae</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #111; background: #fff; margin: 0; padding: 40px; line-height: 1.6; }
+  .sheet { max-width: 780px; margin: 0 auto; border: 1px solid #ddd; padding: 40px; border-radius: 10px; }
+  h1 { margin: 0; font-size: 28px; }
+  .sub { color: #34566F; font-weight: 700; margin-top: 4px; }
+</style></head><body><div class="sheet">
+  <h1>Gourab Karmakar</h1>
+  <div class="sub">Data Infrastructure &amp; Systems Engineering</div>
+  <p><em>Engineering the Future. Preserving the Roots. — Roots &amp; Radiance</em></p>
+  <p>Building fault-tolerant distributed data infrastructure, custom storage engines, operating system kernels, and hybrid quantum-classical architectures.</p>
+</div></body></html>`;
+
+    const blob = new Blob([cvHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Gourab_Karmakar_CV.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function showToast(msg) {
+    if (!upcomingToast) return;
+    upcomingToast.textContent = msg;
+    upcomingToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      upcomingToast.hidden = true;
+    }, 2400);
+  }
+
+  audioToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    window.ThemeAudio?.toggle();
+  });
+
+  window.addEventListener('portfolio:audio-state', (e) => {
+    const playing = Boolean(e.detail?.playing);
+    audioToggleBtn?.classList.toggle('is-playing', playing);
+    audioToggleBtn?.setAttribute('aria-pressed', String(playing));
+    if (audioLabel) audioLabel.textContent = playing ? 'THEME: ON' : 'THEME: OFF';
+  });
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    if (!mobileNav) return;
+    const isHidden = mobileNav.hidden;
+    mobileNav.hidden = !isHidden;
+    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  downloadCvBtn?.addEventListener('click', downloadCV);
+
+  document.querySelectorAll('[data-upcoming]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (mobileNav && !mobileNav.hidden) {
+        mobileNav.hidden = true;
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      }
+      showToast(`${btn.getAttribute('data-upcoming')} — designing next.`);
+    });
+  });
+
+  window.addEventListener('portfolio:dock-start', mountPhysics);
+
+  if (window.IntroController) {
+    window.IntroController.start();
+  }
+})();
