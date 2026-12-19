@@ -13,9 +13,6 @@
   const livePhiValue = document.getElementById('livePhiValue');
   const rulerMarkerX = document.getElementById('rulerMarkerX');
   const downloadCvBtn = document.getElementById('downloadCvBtn');
-  const moreAboutBtn = document.getElementById('moreAboutBtn');
-  const moreAboutBtnLabel = document.getElementById('moreAboutBtnLabel');
-  const moreAboutPanel = document.getElementById('moreAboutPanel');
   const audioToggleBtn = document.getElementById('audioToggleBtn');
   const audioLabel = document.getElementById('audioLabel');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -123,21 +120,19 @@
 
   downloadCvBtn?.addEventListener('click', downloadCV);
 
-  moreAboutBtn?.addEventListener('click', () => {
-    if (!moreAboutPanel) return;
-    const isOpen = !moreAboutPanel.hidden;
-    moreAboutPanel.hidden = isOpen;
-    moreAboutBtn.setAttribute('aria-expanded', String(!isOpen));
-    if (moreAboutBtnLabel) {
-      moreAboutBtnLabel.textContent = isOpen ? 'More About Me' : 'Show Less';
-    }
-  });
-
-  // Scroll-spy for /genesis vs /whoami nav highlight
+  // Scroll-spy for /genesis vs /whoami vs /domains nav highlight
   function updateActiveNav() {
     const whoamiEl = document.getElementById('whoami');
-    const isWhoami = whoamiEl && window.scrollY + 260 >= whoamiEl.offsetTop;
-    const activeTarget = isWhoami ? 'whoami' : 'genesis';
+    const domainsEl = document.getElementById('domains');
+    const probe = window.scrollY + 260;
+
+    let activeTarget = 'genesis';
+    if (domainsEl && probe >= domainsEl.offsetTop) {
+      activeTarget = 'domains';
+    } else if (whoamiEl && probe >= whoamiEl.offsetTop) {
+      activeTarget = 'whoami';
+    }
+
     document.querySelectorAll('[data-nav-target]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-nav-target') === activeTarget);
     });
@@ -150,6 +145,46 @@
         mobileMenuBtn?.setAttribute('aria-expanded', 'false');
       }
     });
+  });
+
+  // Live trace readout for interlocking /domains chain nodes
+  const inspectorText = document.getElementById('inspectorText');
+  const inspectorPulse = document.getElementById('inspectorPulse');
+  const inspectorDefault = inspectorText ? inspectorText.textContent : '';
+  const accentColors = {
+    cyan: '#38bdf8',
+    amber: '#fbbf24',
+    emerald: '#34d399',
+    violet: '#a855f7',
+    crimson: '#ef4444',
+  };
+  document.querySelectorAll('.chain-node').forEach((node) => {
+    const activate = () => {
+      const trace = node.getAttribute('data-trace');
+      const accent = accentColors[node.getAttribute('data-accent')] || '#f5f5f5';
+      if (inspectorText && trace) {
+        inspectorText.textContent = trace;
+        inspectorText.style.color = '#f5f5f5';
+      }
+      if (inspectorPulse) {
+        inspectorPulse.style.background = accent;
+        inspectorPulse.style.boxShadow = `0 0 12px ${accent}`;
+      }
+    };
+    const reset = () => {
+      if (inspectorText) {
+        inspectorText.textContent = inspectorDefault;
+        inspectorText.style.color = '';
+      }
+      if (inspectorPulse) {
+        inspectorPulse.style.background = '';
+        inspectorPulse.style.boxShadow = '';
+      }
+    };
+    node.addEventListener('mouseenter', activate);
+    node.addEventListener('mouseleave', reset);
+    node.addEventListener('focusin', activate);
+    node.addEventListener('focusout', reset);
   });
 
   document.querySelectorAll('[data-upcoming]').forEach((btn) => {

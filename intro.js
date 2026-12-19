@@ -74,9 +74,9 @@
     Object.values(layers).forEach((el) => {
       el.style.opacity = '0';
     });
-    layers.emblem.style.transformOrigin = '184px 235px';
-    layers.gourab.style.transformOrigin = '250px 376px';
-    layers.karmakar.style.transformOrigin = '385px 376px';
+    layers.emblem.style.transformOrigin = '185px 240px';
+    layers.gourab.style.transformOrigin = '260px 376px';
+    layers.karmakar.style.transformOrigin = '392px 376px';
   }
 
   function dockToNavbarImmediately() {
