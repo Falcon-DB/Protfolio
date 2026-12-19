@@ -125,8 +125,8 @@
       </div>
 
       <nav class="navbar-links" aria-label="Portfolio Routes">
-        <a href="#genesis" class="is-active">/genesis</a>
-        <button type="button" class="nav-upcoming" data-upcoming="/whoami">/whoami</button>
+        <a href="#genesis" class="is-active" data-nav-target="genesis">/genesis</a>
+        <a href="#whoami" data-nav-target="whoami">/whoami</a>
         <button type="button" class="nav-upcoming" data-upcoming="/domains">/domains</button>
         <button type="button" class="nav-upcoming" data-upcoming="/research">/research</button>
         <button type="button" class="nav-upcoming" data-upcoming="/timeline">/timeline</button>
@@ -153,8 +153,8 @@
     </div>
 
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#genesis" class="is-active">/genesis</a>
-      <button type="button" class="nav-upcoming" data-upcoming="/whoami">/whoami</button>
+      <a href="#genesis" class="is-active" data-nav-target="genesis">/genesis</a>
+      <a href="#whoami" data-nav-target="whoami">/whoami</a>
       <button type="button" class="nav-upcoming" data-upcoming="/domains">/domains</button>
       <button type="button" class="nav-upcoming" data-upcoming="/research">/research</button>
       <button type="button" class="nav-upcoming" data-upcoming="/timeline">/timeline</button>
@@ -221,10 +221,94 @@
     </div>
   </main>
 
+  <!-- FULL-BLEED ARCHITECTURAL ROLE DIVIDER (SEPARATING /genesis & /whoami) -->
+  <section class="role-spec-strip" aria-label="Role Specifications">
+    <div class="role-spec-container">
+      <div class="role-spec-inner">
+        <div class="role-spec-item">
+          <span class="spec-num">DATA INFRA</span>
+          <span class="spec-desc">Distributed Streaming · Governance</span>
+        </div>
+        <div class="role-spec-item">
+          <span class="spec-num">SYSTEMS</span>
+          <span class="spec-desc">x86_64 Kernel · LSM · Raft</span>
+        </div>
+        <div class="role-spec-item">
+          <span class="spec-num">RESEARCH</span>
+          <span class="spec-desc">Quantum DB · Q-OS · Circularity</span>
+        </div>
+        <div class="role-spec-item">
+          <span class="spec-num">LEADERSHIP</span>
+          <span class="spec-desc">Sustainovate · Boichitro Treasurer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: /whoami — THERMAL NOISE VIEWPOINT -->
+  <section id="whoami" class="whoami-section">
+    <div class="whoami-shell">
+      <div class="whoami-grid">
+        <div class="whoami-copy">
+          <div class="kernel-line">
+            <span class="kernel-ts">[ 0.042100 ]</span>
+            <span class="kernel-mod">proc/whoami:</span>
+            <span class="kernel-msg">gourab_karmakar :: roots_and_radiance</span>
+          </div>
+
+          <h2 class="whoami-headline">
+            <span class="headline-liquid">The Engineer</span>
+            <span class="headline-sub">Behind the Roots.</span>
+          </h2>
+
+          <p class="whoami-text">
+            My journey began in <strong>2024 as a Database Developer</strong>—studying how schemas, indexes, and write-ahead logs turn raw complexity into enduring reliability. Yet stepping beyond the terminal shaped my engineering compass just as deeply.
+          </p>
+          <p class="whoami-text">
+            Reimagining urban waste at <strong>UrbanECO Living</strong>, leading the Waste Management domain at <strong>Sustainovate</strong>, exploring strategy at <strong>RaQuadrent Energy</strong>, and serving as <strong>Treasurer at Boichitro Welfare Association</strong> across three independent community events forged one conviction: build resilient technology that serves living ecosystems and preserves cultural roots.
+          </p>
+
+          <div class="kernel-spec-strip" style="margin-top: 24px;">
+            <span><strong>ROOTS</strong> Heritage &amp; Community</span>
+            <span class="sep">|</span>
+            <span><strong>CRAFT</strong> Systems &amp; Data</span>
+            <span class="sep">|</span>
+            <span><strong>IR-TEMP</strong> <em id="thermalTempReadout">36.2°C · ΔT +0.0K</em></span>
+          </div>
+
+          <div class="whoami-actions">
+            <button type="button" class="liquid-cta" id="moreAboutBtn" aria-expanded="false" aria-controls="moreAboutPanel">
+              <span class="cta-sheen" aria-hidden="true"></span>
+              <span id="moreAboutBtnLabel">More About Me</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <button type="button" class="ghost-pill-btn" data-upcoming="/timeline">VIEW /timeline →</button>
+          </div>
+
+          <div class="more-about-panel" id="moreAboutPanel" hidden>
+            <p>
+              <strong>Cultural Roots &amp; Philosophy:</strong> Beyond code, I stay deeply anchored in community service and cultural continuity. Whether designing decentralized waste recovery loops or serving as Treasurer for grassroots events at Boichitro Welfare Association, I treat engineering as long-term stewardship—building durable, resource-conscious systems that elevate both industry and society.
+            </p>
+          </div>
+        </div>
+
+        <!-- Borderless Gradually Fading Thermal Portrait -->
+        <div class="whoami-visual">
+          <div class="thermal-viewport" id="thermalViewport">
+            <canvas id="whoamiLiquidCanvas" class="whoami-canvas" aria-label="Interactive thermal viewpoint portrait of Gourab Karmakar"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="upcoming-toast" id="upcomingToast" hidden role="status" aria-live="polite"></div>
 
   <script src="audio-engine.js"></script>
   <script src="hero-canvas.js"></script>
+  <script src="whoami-canvas.js"></script>
   <script src="intro.js"></script>
   <script src="hero-page.js"></script>
 </body>

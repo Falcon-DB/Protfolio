@@ -348,11 +348,23 @@
     mainCanvas.addEventListener('click', onClick);
 
     let lastTime = performance.now();
+    let isVisible = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(mainCanvas);
 
     const frame = (now) => {
       if (!sim) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
+      if (!isVisible) {
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
       const t = (now - sim.startTime) * 0.001;
 
       stepPhysics(dt, t);
@@ -438,6 +450,7 @@
     rafId = requestAnimationFrame(frame);
 
     sim._cleanup = () => {
+      io.disconnect();
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
       mainCanvas.removeEventListener('touchstart', onTouch);

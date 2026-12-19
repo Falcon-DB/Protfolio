@@ -18,6 +18,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
@@ -27,6 +31,27 @@ body {
   color: var(--white);
   background: var(--void);
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+}
+
+/* Global subtle Thermal Sensor Noise + Micro-Scanline Grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 950;
+  opacity: 0.042;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.25) 0 1px,
+      transparent 1px 3px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
 }
 
 body.intro-active {
@@ -158,10 +183,10 @@ body.navbar-visible .navbar {
 }
 
 .navbar-inner {
-  max-width: 1440px;
+  max-width: 1360px;
   min-height: var(--nav-height);
   margin: 0 auto;
-  padding: 0 clamp(16px, 3vw, 40px);
+  padding: 0 clamp(20px, 5vw, 64px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -416,9 +441,9 @@ body.navbar-visible .navbar {
   z-index: 3;
   flex: 1;
   width: 100%;
-  max-width: 1400px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: clamp(22px, 3vw, 40px) clamp(20px, 5vw, 64px) clamp(18px, 2.4vw, 28px);
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 5vw, 64px) clamp(20px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -701,6 +726,185 @@ body.content-visible .hero-stagger {
 }
 
 /* ============================================================
+   FULL-BLEED ROLE SPECIFICATION DIVIDER (SEPARATING /genesis & /whoami)
+   ============================================================ */
+.role-spec-strip {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background: var(--white);
+  color: var(--void);
+  padding: 30px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.role-spec-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+.role-spec-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+
+.role-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 12px;
+  border-right: 1px solid rgba(7, 7, 8, 0.1);
+}
+
+.role-spec-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.spec-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.75vw, 1.48rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--void);
+  line-height: 1.1;
+}
+
+.spec-desc {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #4b5563;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   SECTION 2: /whoami — THERMAL NOISE VIEWPOINT
+   ============================================================ */
+.whoami-section {
+  position: relative;
+  z-index: 3;
+  background: var(--void);
+  padding: clamp(56px, 7vw, 96px) 0;
+  overflow: hidden;
+}
+
+.whoami-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+.whoami-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+}
+
+.whoami-copy {
+  max-width: 560px;
+}
+
+.whoami-headline {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.whoami-text {
+  margin: 0 0 18px;
+  font-family: 'Inter', var(--font-display);
+  font-size: 0.97rem;
+  line-height: 1.74;
+  color: rgba(245, 245, 245, 0.74);
+}
+
+.whoami-text strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.whoami-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.ghost-pill-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
+
+.more-about-panel {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 14px 14px 0;
+}
+
+.more-about-panel[hidden] {
+  display: none;
+}
+
+.more-about-panel p {
+  margin: 0;
+  font-family: 'Inter', var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: rgba(245, 245, 245, 0.78);
+}
+
+.more-about-panel strong {
+  color: var(--white);
+}
+
+.whoami-visual {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 100% Borderless, Seamless Floating Portrait Stage */
+.thermal-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: clamp(430px, 48vw, 560px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.whoami-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* ============================================================
    RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    ============================================================ */
 @media (max-width: 1180px) {
@@ -714,18 +918,30 @@ body.content-visible .hero-stagger {
 }
 
 @media (max-width: 960px) {
-  .hero-grid {
+  .hero-grid,
+  .whoami-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 24px;
     align-items: start;
   }
 
-  .hero-left {
+  .hero-left,
+  .whoami-copy {
     max-width: 100%;
   }
 
   .hero-visual-space {
-    min-height: 390px;
+    min-height: 360px;
+  }
+
+  .role-spec-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+
+  .role-spec-item {
+    border-right: none;
+    padding-right: 0;
   }
 }
 

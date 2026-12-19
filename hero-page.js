@@ -7,11 +7,15 @@
  */
 (() => {
   const canvas = document.getElementById('heroPhysicsCanvas');
+  const whoamiCanvas = document.getElementById('whoamiLiquidCanvas');
   const clockDisplay = document.getElementById('clockDisplay');
   const hudCoords = document.getElementById('hudCoords');
   const livePhiValue = document.getElementById('livePhiValue');
   const rulerMarkerX = document.getElementById('rulerMarkerX');
   const downloadCvBtn = document.getElementById('downloadCvBtn');
+  const moreAboutBtn = document.getElementById('moreAboutBtn');
+  const moreAboutBtnLabel = document.getElementById('moreAboutBtnLabel');
+  const moreAboutPanel = document.getElementById('moreAboutPanel');
   const audioToggleBtn = document.getElementById('audioToggleBtn');
   const audioLabel = document.getElementById('audioLabel');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -47,9 +51,18 @@
     if (rulerMarkerX) rulerMarkerX.style.left = `${Math.max(0, Math.min(100, (px / w) * 100))}%`;
   }
 
+  const thermalTempReadout = document.getElementById('thermalTempReadout');
+
   function mountPhysics() {
     if (window.HeroPhysicsController && canvas) {
       window.HeroPhysicsController.mount(canvas, handleTelemetry);
+    }
+    if (window.WhoamiLiquidController && whoamiCanvas) {
+      window.WhoamiLiquidController.mount(whoamiCanvas, ({ temp, delta }) => {
+        if (thermalTempReadout) {
+          thermalTempReadout.textContent = `${temp}°C · ΔT +${delta}K`;
+        }
+      });
     }
   }
 
@@ -109,6 +122,35 @@
   });
 
   downloadCvBtn?.addEventListener('click', downloadCV);
+
+  moreAboutBtn?.addEventListener('click', () => {
+    if (!moreAboutPanel) return;
+    const isOpen = !moreAboutPanel.hidden;
+    moreAboutPanel.hidden = isOpen;
+    moreAboutBtn.setAttribute('aria-expanded', String(!isOpen));
+    if (moreAboutBtnLabel) {
+      moreAboutBtnLabel.textContent = isOpen ? 'More About Me' : 'Show Less';
+    }
+  });
+
+  // Scroll-spy for /genesis vs /whoami nav highlight
+  function updateActiveNav() {
+    const whoamiEl = document.getElementById('whoami');
+    const isWhoami = whoamiEl && window.scrollY + 260 >= whoamiEl.offsetTop;
+    const activeTarget = isWhoami ? 'whoami' : 'genesis';
+    document.querySelectorAll('[data-nav-target]').forEach((el) => {
+      el.classList.toggle('is-active', el.getAttribute('data-nav-target') === activeTarget);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  document.querySelectorAll('[data-nav-target]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (mobileNav && !mobileNav.hidden) {
+        mobileNav.hidden = true;
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
 
   document.querySelectorAll('[data-upcoming]').forEach((btn) => {
     btn.addEventListener('click', () => {
