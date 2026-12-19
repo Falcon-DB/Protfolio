@@ -1,14 +1,13 @@
 /**
- * Hero Liquid Ferrofluid & Gravitational Field Simulation
+ * Hero Realistic Isometric Systems Workstation & Circuit Architecture
  *
- * - Zero floating formulas or dot particles: pure, gallery-grade liquid
- *   ferrofluid contour waves + warped gravitational spacetime lattice.
- * - Frostfalcon Mask Avatar (avatar.png) floats autonomously with a clean
- *   entrance unfold and rotating orbital rings.
- * - Gravity pull follows the cursor; clicking triggers an expanding liquid
- *   gravitational shockwave (gravity push).
- * - Strictly Black & White everywhere; cursor spotlight & wake reveal
- *   icy blue and liquid spectral chrome refraction.
+ * - Real-world industrial MacBook-grade machined aluminum chassis: chamfered bezel,
+ *   hinge cylinder, thumb-scoop notch, speaker grilles, 3D keycaps, and haptic glass trackpad.
+ * - Live real-world display interfaces: terminal logs, live waveform telemetry,
+ *   storage IOPS sparklines, and quantum-classical node mesh (no clip-art icons or stick figures).
+ * - Grounded isometric desk mat with ambient occlusion shadows & 3D PCB copper/silver vias.
+ * - Strictly Monochrome Anodized Titanium at rest; cursor spotlight & click shockwaves
+ *   reveal electric cobalt-blue to indigo-violet spectral light.
  */
 (() => {
   let rafId = null;
@@ -17,12 +16,15 @@
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  const avatarImg = new Image();
-  let avatarLoaded = false;
-  avatarImg.onload = () => {
-    avatarLoaded = true;
-  };
-  avatarImg.src = './avatar.png';
+  const COS30 = Math.cos(Math.PI / 6);
+  const SIN30 = 0.5;
+
+  function isoProject(ox, oy, u, v, z = 0) {
+    return [
+      ox + (u - v) * COS30,
+      oy + (u + v) * SIN30 - z,
+    ];
+  }
 
   function getAnchorCenter(w, h) {
     const anchor = document.getElementById('heroVisualSpace');
@@ -33,7 +35,7 @@
       if (ar.width > 40 && ar.height > 40) {
         return {
           cx: ar.left - cr.left + ar.width * 0.5,
-          cy: ar.top - cr.top + ar.height * 0.5,
+          cy: ar.top - cr.top + ar.height * 0.54,
           boxMin: Math.min(ar.width, ar.height),
         };
       }
@@ -41,9 +43,23 @@
     const isNarrow = w < 960;
     return {
       cx: isNarrow ? w * 0.5 : w * 0.72,
-      cy: isNarrow ? h * 0.72 : h * 0.5,
+      cy: isNarrow ? h * 0.72 : h * 0.54,
       boxMin: Math.min(w, h) * 0.76,
     };
+  }
+
+  function buildCircuitTraces() {
+    return [
+      { pts: [[-145, 42], [-200, 42], [-228, 70], [-260, 70]], speed: 0.42, phase: 0.1 },
+      { pts: [[-132, 102], [-188, 102], [-216, 130], [-248, 130]], speed: 0.35, phase: 0.5 },
+      { pts: [[-142, -16], [-192, -16], [-216, -40], [-242, -40]], speed: 0.48, phase: 0.8 },
+      { pts: [[138, -72], [218, -72], [250, -104], [322, -104]], speed: 0.4, phase: 0.25 },
+      { pts: [[148, 24], [230, 24], [262, 56], [332, 56]], speed: 0.46, phase: 0.65 },
+      { pts: [[92, 132], [92, 202], [124, 234], [202, 234]], speed: 0.38, phase: 0.4 },
+      { pts: [[-42, 138], [-42, 204], [-74, 236], [-146, 236]], speed: 0.44, phase: 0.9 },
+      { pts: [[38, -142], [38, -220], [70, -252], [152, -252]], speed: 0.36, phase: 0.15 },
+      { pts: [[-82, -132], [-82, -196], [-112, -226], [-180, -226]], speed: 0.41, phase: 0.72 },
+    ];
   }
 
   function createSimulation(w, h) {
@@ -58,6 +74,7 @@
       pointer: { x: cx, y: cy, active: false },
       cursorWake: [],
       shockwaves: [],
+      traces: buildCircuitTraces(),
       startTime: performance.now(),
       introPulseFired: false,
     };
@@ -71,13 +88,13 @@
       emitShockwave(cx, cy);
     }
 
-    const goalX = pointer.active ? pointer.x : cx + Math.cos(t * 0.35) * Math.min(60, w * 0.06);
-    const goalY = pointer.active ? pointer.y : cy + Math.sin(t * 0.45) * Math.min(45, h * 0.06);
+    const goalX = pointer.active ? pointer.x : cx + Math.cos(t * 0.38) * Math.min(34, w * 0.035);
+    const goalY = pointer.active ? pointer.y : cy + Math.sin(t * 0.46) * Math.min(26, h * 0.035);
     attractor.x += (goalX - attractor.x) * Math.min(1, dt * 8);
     attractor.y += (goalY - attractor.y) * Math.min(1, dt * 8);
 
     for (let i = cursorWake.length - 1; i >= 0; i--) {
-      cursorWake[i].life -= dt * 1.0;
+      cursorWake[i].life -= dt * 1.05;
       cursorWake[i].r += dt * 18;
       if (cursorWake[i].life <= 0) cursorWake.splice(i, 1);
     }
@@ -90,143 +107,304 @@
     }
   }
 
-  function drawLiquidContours(ctx, t) {
-    const { cx, cy, boxMin, attractor, pointer, shockwaves } = sim;
-    const baseR = Math.max(120, Math.min(230, boxMin * 0.42));
-    const ringCount = 6;
-    const steps = 96;
-
-    for (let i = 0; i < ringCount; i++) {
-      const radius = baseR + i * 24;
-      const amp = 7 + i * 2.2;
-      const freqA = 3 + (i % 3);
-      const freqB = 5 - (i % 2);
-
-      ctx.beginPath();
-      for (let s = 0; s <= steps; s++) {
-        const a = (s / steps) * Math.PI * 2;
-        const harmonic =
-          Math.sin(a * freqA + t * (0.9 + i * 0.14)) * amp +
-          Math.cos(a * freqB - t * (0.7 + i * 0.11)) * (amp * 0.55);
-
-        let r = radius + harmonic;
-        let px = cx + Math.cos(a) * r;
-        let py = cy + Math.sin(a) * r;
-
-        // Liquid gravitational pull/push deformation near cursor
-        const dx = attractor.x - px;
-        const dy = attractor.y - py;
-        const d = Math.hypot(dx, dy);
-        if (d < 240 && d > 1) {
-          const pull = (1 - d / 240) * (pointer.active ? 28 : 10);
-          px += (dx / d) * pull;
-          py += (dy / d) * pull;
-        }
-
-        // Shockwave push ripple along liquid membranes
-        for (let k = 0; k < shockwaves.length; k++) {
-          const sw = shockwaves[k];
-          const swd = Math.hypot(px - sw.x, py - sw.y);
-          const ringDelta = Math.abs(swd - sw.r);
-          if (ringDelta < 45) {
-            const push = (1 - ringDelta / 45) * 16 * sw.alpha;
-            const nx = (px - sw.x) / (swd || 1);
-            const ny = (py - sw.y) / (swd || 1);
-            px += nx * push;
-            py += ny * push;
-          }
-        }
-
-        if (s === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = i % 2 === 0 ? 'rgba(28, 169, 238, 0.34)' : 'rgba(168, 85, 247, 0.20)';
-      ctx.lineWidth = i === 0 ? 1.4 : 0.95;
+  function fillIsoQuad(ctx, ox, oy, scale, pts, fill, stroke, lineWidth = 1) {
+    ctx.beginPath();
+    pts.forEach(([u, v, z = 0], idx) => {
+      const [px, py] = isoProject(ox, oy, u * scale, v * scale, z * scale);
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
       ctx.stroke();
     }
   }
 
-  function drawAutonomousMask(ctx, t) {
-    const { cx, cy, boxMin } = sim;
-    const pReveal = easeOutCubic(clamp01((t - 0.15) / 0.95));
-    const floatY = Math.sin(t * 1.35) * 7;
-    const targetH = Math.max(240, Math.min(400, boxMin * 0.80));
-    const targetW = targetH * (544 / 722);
+  // Real-world glass holographic HUD module with crisp telemetry visuals & specular diagonal glass sheen
+  function drawRealHudModule(ctx, ox, oy, scale, opts, t) {
+    const { u0, v0, z0, w, h, plane = 'u', accent = 'cyan', kind = 'storage' } = opts;
+
+    const corners =
+      plane === 'u'
+        ? [
+            [u0, v0, z0],
+            [u0 + w, v0, z0],
+            [u0 + w, v0, z0 + h],
+            [u0, v0, z0 + h],
+          ]
+        : [
+            [u0, v0, z0],
+            [u0, v0 + w, z0],
+            [u0, v0 + w, z0 + h],
+            [u0, v0, z0 + h],
+          ];
+
+    // Machined anodized backing frame (3D extruded thickness)
+    const depthOffset = plane === 'u' ? [0, -4.5, 0] : [-4.5, 0, 0];
+    const backCorners = corners.map(([u, v, z]) => [u + depthOffset[0], v + depthOffset[1], z + depthOffset[2]]);
+    fillIsoQuad(ctx, ox, oy, scale, backCorners, 'rgba(15, 23, 42, 0.96)', 'rgba(148, 163, 184, 0.35)', 0.9);
+
+    const [p0x, p0y] = isoProject(ox, oy, corners[0][0] * scale, corners[0][1] * scale, corners[0][2] * scale);
+    const [p2x, p2y] = isoProject(ox, oy, corners[2][0] * scale, corners[2][1] * scale, corners[2][2] * scale);
+
+    // Dark smoked optical glass gradient
+    const glassGrad = ctx.createLinearGradient(p0x, p0y, p2x, p2y);
+    if (accent === 'violet') {
+      glassGrad.addColorStop(0, 'rgba(20, 18, 46, 0.94)');
+      glassGrad.addColorStop(0.65, 'rgba(30, 27, 75, 0.92)');
+      glassGrad.addColorStop(1, 'rgba(76, 29, 149, 0.84)');
+    } else {
+      glassGrad.addColorStop(0, 'rgba(12, 18, 34, 0.94)');
+      glassGrad.addColorStop(0.65, 'rgba(23, 37, 84, 0.90)');
+      glassGrad.addColorStop(1, 'rgba(30, 64, 175, 0.82)');
+    }
 
     ctx.save();
-    ctx.translate(cx, cy + floatY);
+    ctx.shadowColor = accent === 'violet' ? 'rgba(139, 92, 246, 0.32)' : 'rgba(56, 189, 248, 0.32)';
+    ctx.shadowBlur = 18;
+    fillIsoQuad(ctx, ox, oy, scale, corners, glassGrad, 'rgba(203, 213, 225, 0.45)', 1.1);
+    ctx.restore();
 
-    // Liquid luminous icy aura behind the mask
-    const aura = ctx.createRadialGradient(0, 0, targetW * 0.12, 0, 0, targetW * 0.98);
-    aura.addColorStop(0, 'rgba(28, 169, 238, 0.36)');
-    aura.addColorStop(0.55, 'rgba(56, 189, 248, 0.12)');
-    aura.addColorStop(1, 'rgba(7, 7, 8, 0)');
-    ctx.fillStyle = aura;
+    const mapPt = (a, b) => {
+      const uu = plane === 'u' ? u0 + w * a : u0;
+      const vv = plane === 'u' ? v0 : v0 + w * a;
+      const zz = z0 + h * b;
+      return isoProject(ox, oy, uu * scale, vv * scale, zz * scale);
+    };
+
+    // Subtle specular glass highlight band diagonally across module
+    const sheenPoly = [mapPt(0.04, 0.94), mapPt(0.45, 0.94), mapPt(0.18, 0.06), mapPt(0.04, 0.06)];
     ctx.beginPath();
-    ctx.arc(0, 0, targetW * 0.98, 0, Math.PI * 2);
+    sheenPoly.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
     ctx.fill();
 
-    // Precision architectural rings around mask
-    [targetW * 0.62, targetW * 0.78].forEach((r, idx) => {
-      ctx.save();
-      ctx.rotate(t * (idx === 0 ? 0.16 : -0.10));
+    // Header chrome bar on module
+    if (kind !== 'toolbar') {
+      const [h0x, h0y] = mapPt(0.08, 0.82);
+      const [h1x, h1y] = mapPt(0.92, 0.82);
       ctx.beginPath();
-      ctx.setLineDash(idx === 0 ? [10, 14] : [3, 9]);
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = idx === 0 ? 'rgba(28, 169, 238, 0.42)' : 'rgba(255, 255, 255, 0.18)';
-      ctx.lineWidth = 1.1;
+      ctx.moveTo(h0x, h0y);
+      ctx.lineTo(h1x, h1y);
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.22)';
+      ctx.lineWidth = 0.8;
       ctx.stroke();
-      ctx.restore();
-    });
 
-    if (avatarLoaded && pReveal > 0.01) {
-      const sc = 1 + (1 - pReveal) * 0.14;
-      ctx.save();
-      ctx.globalAlpha = pReveal;
-      ctx.scale(sc, sc);
-
-      if (pReveal < 0.99) {
-        const clipH = targetH * pReveal;
+      [0.14, 0.22, 0.3].forEach((a, idx) => {
+        const [dx, dy] = mapPt(a, 0.9);
         ctx.beginPath();
-        ctx.rect(-targetW * 0.6, -targetH * 0.5, targetW * 1.2, clipH);
-        ctx.clip();
-      }
-
-      ctx.shadowColor = 'rgba(28, 169, 238, 0.48)';
-      ctx.shadowBlur = 20;
-      ctx.drawImage(avatarImg, -targetW * 0.5, -targetH * 0.5, targetW, targetH);
-      ctx.restore();
+        ctx.arc(dx, dy, Math.max(1.5, 2 * scale), 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 ? '#38bdf8' : 'rgba(226, 232, 240, 0.5)';
+        ctx.fill();
+      });
     }
 
-    ctx.restore();
+    if (kind === 'mainDisplay') {
+      // Realistic Multi-Pane Engineering IDE & Live Kernel Monitor inside Laptop Display
+      // Top thin macOS/Linux window bar divider
+      const [t0x, t0y] = mapPt(0.04, 0.86);
+      const [t1x, t1y] = mapPt(0.96, 0.86);
+      ctx.beginPath();
+      ctx.moveTo(t0x, t0y);
+      ctx.lineTo(t1x, t1y);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Left terminal panel (live scrolling kernel/WAL log lines)
+      const termBox = [mapPt(0.06, 0.08), mapPt(0.49, 0.08), mapPt(0.49, 0.8), mapPt(0.06, 0.8)];
+      ctx.beginPath();
+      termBox.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(6, 10, 20, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      for (let ln = 0; ln < 8; ln++) {
+        const b = 0.72 - ln * 0.082;
+        const lenA = 0.09;
+        const lenW = 0.14 + ((Math.sin(ln * 2.1 + Math.floor(t * 1.2)) + 1) * 0.09);
+        const [lx0, ly0] = mapPt(lenA, b);
+        const [lx1, ly1] = mapPt(Math.min(0.46, lenA + lenW), b);
+        ctx.beginPath();
+        ctx.moveTo(lx0, ly0);
+        ctx.lineTo(lx1, ly1);
+        ctx.strokeStyle = ln === 0 || ln === 4 ? '#38bdf8' : ln === 2 ? '#a855f7' : 'rgba(226, 232, 240, 0.55)';
+        ctx.lineWidth = Math.max(1.4, 2.2 * scale);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      // Top-right pane: Real-time sinusoidal throughput waveform
+      const waveBox = [mapPt(0.53, 0.46), mapPt(0.94, 0.46), mapPt(0.94, 0.8), mapPt(0.53, 0.8)];
+      ctx.beginPath();
+      waveBox.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(10, 16, 32, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let s = 0; s <= 24; s++) {
+        const f = s / 24;
+        const aa = 0.56 + f * 0.35;
+        const bb = 0.63 + Math.sin(f * 10 - t * 3.2) * 0.08 + Math.cos(f * 4 + t * 1.4) * 0.04;
+        const [wx, wy] = mapPt(aa, bb);
+        if (s === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = Math.max(1.5, 2 * scale);
+      ctx.stroke();
+
+      // Bottom-right pane: Live distributed cluster node topology
+      const meshBox = [mapPt(0.53, 0.08), mapPt(0.94, 0.08), mapPt(0.94, 0.41), mapPt(0.53, 0.41)];
+      ctx.beginPath();
+      meshBox.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(10, 16, 32, 0.86)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.32)';
+      ctx.stroke();
+
+      const nodes = [
+        [0.62, 0.25],
+        [0.74, 0.33],
+        [0.86, 0.24],
+        [0.74, 0.16],
+      ].map(([a, b]) => mapPt(a, b));
+
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const n0 = nodes[i];
+        const n1 = nodes[(i + 1) % nodes.length];
+        ctx.beginPath();
+        ctx.moveTo(n0[0], n0[1]);
+        ctx.lineTo(n1[0], n1[1]);
+        ctx.stroke();
+      }
+      nodes.forEach(([nx, ny], idx) => {
+        ctx.beginPath();
+        ctx.arc(nx, ny, Math.max(2.2, 3 * scale), 0, Math.PI * 2);
+        ctx.fillStyle = idx === 1 ? '#a855f7' : '#38bdf8';
+        ctx.fill();
+      });
+    } else if (kind === 'metrics') {
+      // Left Floating Card: Live Resource Bars + Radial Coherence Ring
+      const [cxRing, cyRing] = mapPt(0.5, 0.58);
+      ctx.beginPath();
+      ctx.arc(cxRing, cyRing, Math.max(8, 15 * scale), 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.26)';
+      ctx.lineWidth = Math.max(2, 3.2 * scale);
+      ctx.stroke();
+
+      const arcStart = -Math.PI * 0.5 + t * 0.5;
+      ctx.beginPath();
+      ctx.arc(cxRing, cyRing, Math.max(8, 15 * scale), arcStart, arcStart + Math.PI * 1.35);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = Math.max(2, 3.2 * scale);
+      ctx.stroke();
+
+      [0.3, 0.19].forEach((b, idx) => {
+        const fillW = idx === 0 ? 0.68 + Math.sin(t * 1.6) * 0.08 : 0.52 + Math.cos(t * 1.3) * 0.08;
+        const [x0, y0] = mapPt(0.14, b);
+        const [x1, y1] = mapPt(0.86, b);
+        const [xf, yf] = mapPt(0.14 + fillW * 0.72, b);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = Math.max(2.2, 3.4 * scale);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(xf, yf);
+        ctx.strokeStyle = idx === 0 ? '#38bdf8' : '#a855f7';
+        ctx.stroke();
+      });
+    } else if (kind === 'toolbar') {
+      // Top Cluster Mesh Status Pill
+      [0.1, 0.17, 0.24].forEach((a, idx) => {
+        const [dx, dy] = mapPt(a, 0.5);
+        ctx.beginPath();
+        ctx.arc(dx, dy, Math.max(1.8, 2.5 * scale), 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 ? '#38bdf8' : '#94a3b8';
+        ctx.fill();
+      });
+      for (let k = 0; k < 5; k++) {
+        const a = 0.44 + k * 0.1;
+        const hBar = 0.25 + ((Math.sin(t * 2.5 + k * 0.9) + 1) * 0.25);
+        const [bx0, by0] = mapPt(a, 0.5 - hBar * 0.5);
+        const [bx1, by1] = mapPt(a, 0.5 + hBar * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(bx0, by0);
+        ctx.lineTo(bx1, by1);
+        ctx.strokeStyle = k % 2 === 0 ? '#38bdf8' : '#a855f7';
+        ctx.lineWidth = Math.max(2, 3.2 * scale);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+    } else if (kind === 'storage') {
+      // Upper-Right Card: Real-time IOPS Histogram Bars
+      for (let k = 0; k < 6; k++) {
+        const a = 0.14 + k * 0.135;
+        const bh = 0.24 + ((Math.sin(t * 2.1 + k * 0.8) + 1) * 0.18);
+        const [bx0, by0] = mapPt(a, 0.16);
+        const [bx1, by1] = mapPt(a, 0.16 + bh);
+        ctx.beginPath();
+        ctx.moveTo(bx0, by0);
+        ctx.lineTo(bx1, by1);
+        ctx.strokeStyle = k >= 4 ? '#38bdf8' : '#818cf8';
+        ctx.lineWidth = Math.max(3, 5.5 * scale);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+    } else if (kind === 'quantum') {
+      // Lower-Right Card: Real-time Orbital Q-State Visualizer
+      const [qx, qy] = mapPt(0.5, 0.44);
+      const qr = Math.max(10, 19 * scale);
+      [0.35, -0.55].forEach((rot, idx) => {
+        ctx.save();
+        ctx.translate(qx, qy);
+        ctx.rotate(rot + t * (idx === 0 ? 0.35 : -0.25));
+        ctx.beginPath();
+        ctx.ellipse(0, 0, qr, qr * 0.42, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 0 ? 'rgba(56, 189, 248, 0.78)' : 'rgba(168, 85, 247, 0.65)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.arc(qx, qy, Math.max(2.5, 3.6 * scale), 0, Math.PI * 2);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fill();
+    }
   }
 
-  function drawColorScene(ctx, t) {
-    const { w, h, attractor, pointer, shockwaves } = sim;
+  function drawIsoCircuitBoard(ctx, cx, cy, scale, t) {
+    const { attractor, pointer, shockwaves, traces } = sim;
 
-    ctx.fillStyle = '#070708';
-    ctx.fillRect(0, 0, w, h);
-
-    // Soft cursor liquid glow
-    const cursorHalo = ctx.createRadialGradient(attractor.x, attractor.y, 12, attractor.x, attractor.y, 280);
-    cursorHalo.addColorStop(0, 'rgba(28, 169, 238, 0.24)');
-    cursorHalo.addColorStop(0.5, 'rgba(168, 85, 247, 0.10)');
-    cursorHalo.addColorStop(1, 'rgba(7, 7, 8, 0)');
-    ctx.fillStyle = cursorHalo;
-    ctx.fillRect(0, 0, w, h);
-
-    // Warped Spacetime Gravitational Lattice (reacts to cursor pull & click shockwaves)
-    const spacing = 54;
-    ctx.lineWidth = 0.75;
-    const warpPoint = (px, py) => {
+    const warp = (px, py) => {
       let wx = px;
       let wy = py;
       const dx = attractor.x - px;
       const dy = attractor.y - py;
       const d = Math.hypot(dx, dy);
-      if (d > 6 && d < 260) {
-        const pull = (1 - d / 260) * (pointer.active ? 24 : 11);
+      if (d > 6 && d < 220) {
+        const pull = (1 - d / 220) * (pointer.active ? 9 : 4);
         wx += (dx / d) * pull;
         wy += (dy / d) * pull;
       }
@@ -234,8 +412,8 @@
         const sw = shockwaves[k];
         const swd = Math.hypot(px - sw.x, py - sw.y);
         const delta = Math.abs(swd - sw.r);
-        if (delta < 52) {
-          const push = (1 - delta / 52) * 18 * sw.alpha;
+        if (delta < 44) {
+          const push = (1 - delta / 44) * 12 * sw.alpha;
           wx += ((px - sw.x) / (swd || 1)) * push;
           wy += ((py - sw.y) / (swd || 1)) * push;
         }
@@ -243,37 +421,495 @@
       return [wx, wy];
     };
 
-    ctx.strokeStyle = 'rgba(28, 169, 238, 0.12)';
-    for (let x = 0; x <= w; x += spacing) {
+    // 1. Subtle architectural precision desk grid
+    ctx.strokeStyle = 'rgba(99, 102, 241, 0.14)';
+    ctx.lineWidth = 0.75;
+    const gSpan = 320 * scale;
+    const gStep = 40 * scale;
+    for (let u = -gSpan; u <= gSpan; u += gStep) {
+      const [x0, y0] = warp(...isoProject(cx, cy, u, -gSpan));
+      const [x1, y1] = warp(...isoProject(cx, cy, u, gSpan));
       ctx.beginPath();
-      for (let y = 0; y <= h; y += 26) {
-        const [wx, wy] = warpPoint(x, y);
-        if (y === 0) ctx.moveTo(wx, wy);
-        else ctx.lineTo(wx, wy);
-      }
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+
+      const [x2, y2] = warp(...isoProject(cx, cy, -gSpan, u));
+      const [x3, y3] = warp(...isoProject(cx, cy, gSpan, u));
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x3, y3);
       ctx.stroke();
     }
-    for (let y = 0; y <= h; y += spacing) {
+
+    // 2. Dark matte isometric desk pad framing the workstation
+    fillIsoQuad(
+      ctx,
+      cx,
+      cy,
+      scale,
+      [
+        [-148, -106, -1],
+        [152, -106, -1],
+        [152, 114, -1],
+        [-148, 114, -1],
+      ],
+      'rgba(10, 12, 20, 0.78)',
+      'rgba(148, 163, 184, 0.22)',
+      1
+    );
+
+    // 3. Hardware PCB traces + metallic solder via rings + traveling optical pulses
+    traces.forEach((tr) => {
+      const projected = tr.pts.map(([u, v]) => warp(...isoProject(cx, cy, u * scale, v * scale)));
       ctx.beginPath();
-      for (let x = 0; x <= w; x += 26) {
-        const [wx, wy] = warpPoint(x, y);
-        if (x === 0) ctx.moveTo(wx, wy);
-        else ctx.lineTo(wx, wy);
-      }
+      projected.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.44)';
+      ctx.lineWidth = 1.45;
       ctx.stroke();
+
+      // Double-ring plated PCB via pad at endpoint
+      const [tx, ty] = projected[projected.length - 1];
+      ctx.beginPath();
+      ctx.arc(tx, ty, 4.2 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = '#070708';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const prog = (t * tr.speed + tr.phase) % 1;
+      const segs = projected.length - 1;
+      const segPos = prog * segs;
+      const segIdx = Math.min(segs - 1, Math.floor(segPos));
+      const f = segPos - segIdx;
+      const px = projected[segIdx][0] + (projected[segIdx + 1][0] - projected[segIdx][0]) * f;
+      const py = projected[segIdx][1] + (projected[segIdx + 1][1] - projected[segIdx][1]) * f;
+
+      ctx.save();
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(px, py, 2.7 * scale, 0, Math.PI * 2);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function drawIsometricWorkstation(ctx, cx, cy, boxMin, t) {
+    const pReveal = easeOutCubic(clamp01((t - 0.12) / 0.95));
+    const scale = Math.max(0.64, Math.min(1.18, boxMin / 420)) * (0.88 + 0.12 * pReveal);
+    const bob = Math.sin(t * 1.1) * 3.5;
+
+    ctx.save();
+    ctx.globalAlpha = pReveal;
+
+    // 1. Desk Mat, Isometric Grid & Plated PCB Circuit Traces
+    drawIsoCircuitBoard(ctx, cx, cy + 28 * scale, scale, t);
+
+    const ox = cx + (sim.attractor.x - cx) * 0.03;
+    const oy = cy + 24 * scale + bob + (sim.attractor.y - cy) * 0.02;
+
+    // Soft realistic contact ambient-occlusion shadow directly beneath machined laptop chassis
+    fillIsoQuad(
+      ctx,
+      ox + 4 * scale,
+      oy + 9 * scale,
+      scale,
+      [
+        [-106, -74, 0],
+        [106, -74, 0],
+        [106, 88, 0],
+        [-106, 88, 0],
+      ],
+      'rgba(0, 0, 0, 0.72)',
+      null
+    );
+
+    // Subtle cool-indigo hardware glow around chassis perimeter
+    const baseGlow = ctx.createRadialGradient(ox, oy + 8 * scale, 20 * scale, ox, oy + 8 * scale, 225 * scale);
+    baseGlow.addColorStop(0, 'rgba(99, 102, 241, 0.28)');
+    baseGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.14)');
+    baseGlow.addColorStop(1, 'rgba(7, 7, 8, 0)');
+    ctx.fillStyle = baseGlow;
+    ctx.beginPath();
+    ctx.arc(ox, oy + 8 * scale, 225 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Machined Anodized Aluminum Unibody Laptop Base
+    const deckU0 = -102;
+    const deckU1 = 102;
+    const deckV0 = -72;
+    const deckV1 = 82;
+    const deckH = 10;
+
+    // Chamfered front edge (with subtle USB-C port cutouts along left flank)
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [deckU0, deckV1, 0],
+        [deckU1, deckV1, 0],
+        [deckU1, deckV1, deckH],
+        [deckU0, deckV1, deckH],
+      ],
+      '#1e293b',
+      'rgba(226, 232, 240, 0.45)',
+      1
+    );
+    // Thumb-scoop notch on front edge
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [-22, deckV1 + 0.3, deckH - 3.5],
+        [22, deckV1 + 0.3, deckH - 3.5],
+        [22, deckV1 + 0.3, deckH],
+        [-22, deckV1 + 0.3, deckH],
+      ],
+      '#090d16',
+      'rgba(148, 163, 184, 0.35)',
+      0.7
+    );
+
+    // Right flank bevel + port LEDs
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [deckU1, deckV0, 0],
+        [deckU1, deckV1, 0],
+        [deckU1, deckV1, deckH],
+        [deckU1, deckV0, deckH],
+      ],
+      '#312e81',
+      'rgba(196, 181, 253, 0.5)',
+      1
+    );
+    [-32, -16].forEach((pv) => {
+      fillIsoQuad(
+        ctx,
+        ox,
+        oy,
+        scale,
+        [
+          [deckU1 + 0.4, pv, 3.5],
+          [deckU1 + 0.4, pv + 8, 3.5],
+          [deckU1 + 0.4, pv + 8, 6.2],
+          [deckU1 + 0.4, pv, 6.2],
+        ],
+        '#090d16',
+        'rgba(148, 163, 184, 0.55)',
+        0.6
+      );
+    });
+
+    // Brushed top deck surface
+    const [d0x, d0y] = isoProject(ox, oy, deckU0 * scale, deckV0 * scale, deckH * scale);
+    const [d2x, d2y] = isoProject(ox, oy, deckU1 * scale, deckV1 * scale, deckH * scale);
+    const deckGrad = ctx.createLinearGradient(d0x, d0y, d2x, d2y);
+    deckGrad.addColorStop(0, '#1e293b');
+    deckGrad.addColorStop(0.5, '#3730a3');
+    deckGrad.addColorStop(1, '#581c87');
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [deckU0, deckV0, deckH],
+        [deckU1, deckV0, deckH],
+        [deckU1, deckV1, deckH],
+        [deckU0, deckV1, deckH],
+      ],
+      deckGrad,
+      'rgba(226, 232, 240, 0.6)',
+      1.2
+    );
+
+    // Dual flanking speaker grille strips
+    [
+      [-92, -79],
+      [79, 92],
+    ].forEach(([su0, su1]) => {
+      fillIsoQuad(
+        ctx,
+        ox,
+        oy,
+        scale,
+        [
+          [su0, -48, deckH + 0.3],
+          [su1, -48, deckH + 0.3],
+          [su1, 14, deckH + 0.3],
+          [su0, 14, deckH + 0.3],
+        ],
+        'rgba(9, 13, 22, 0.58)',
+        'rgba(148, 163, 184, 0.18)',
+        0.6
+      );
+    });
+
+    // Matte recessed keyboard well
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [-74, -49, deckH + 0.4],
+        [74, -49, deckH + 0.4],
+        [74, 15, deckH + 0.4],
+        [-74, 15, deckH + 0.4],
+      ],
+      '#060911',
+      'rgba(148, 163, 184, 0.32)',
+      0.85
+    );
+
+    // 3D Extruded Chiclet Keycaps with realistic varied widths (Spacebar, Shift, Return)
+    for (let row = 0; row < 5; row++) {
+      let colU = -70;
+      const kv = -44 + row * 11.4;
+      while (colU < 66) {
+        let kw = 10.6;
+        if (row === 4 && colU > -36 && colU < 12) kw = 52; // Realistic wide Spacebar
+        else if (row === 3 && (colU < -55 || colU > 45)) kw = 22; // Shift keys
+        else if (row === 2 && colU > 46) kw = 21; // Return key
+
+        if (colU + kw > 71) kw = 71 - colU;
+        if (kw < 6) break;
+
+        const isActive = Math.sin(t * 2.1 + colU * 0.08 + row * 0.7) > 0.78;
+        // Keycap skirt extrusion
+        fillIsoQuad(
+          ctx,
+          ox,
+          oy,
+          scale,
+          [
+            [colU, kv + 8.6, deckH + 0.4],
+            [colU + kw, kv + 8.6, deckH + 0.4],
+            [colU + kw, kv + 8.6, deckH + 2.3],
+            [colU, kv + 8.6, deckH + 2.3],
+          ],
+          '#0f172a',
+          null
+        );
+        // Keycap top surface
+        fillIsoQuad(
+          ctx,
+          ox,
+          oy,
+          scale,
+          [
+            [colU, kv, deckH + 2.3],
+            [colU + kw, kv, deckH + 2.3],
+            [colU + kw, kv + 8.6, deckH + 2.3],
+            [colU, kv + 8.6, deckH + 2.3],
+          ],
+          isActive ? '#0284c7' : '#111827',
+          isActive ? '#7dd3fc' : 'rgba(148, 163, 184, 0.35)',
+          0.65
+        );
+
+        colU += kw + 2.6;
+      }
     }
 
-    // Liquid Ferrofluid Harmonic Membranes
-    drawLiquidContours(ctx, t);
+    // Precision Glass Force-Touch Trackpad with subtle diagonal glare
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [-30, 26, deckH + 0.5],
+        [30, 26, deckH + 0.5],
+        [30, 70, deckH + 0.5],
+        [-30, 70, deckH + 0.5],
+      ],
+      'rgba(15, 23, 42, 0.85)',
+      'rgba(203, 213, 225, 0.42)',
+      0.85
+    );
 
-    // Autonomous Frostfalcon Mask
-    drawAutonomousMask(ctx, t);
+    // Sleek black hinge cylinder bar connecting deck to screen
+    fillIsoQuad(
+      ctx,
+      ox,
+      oy,
+      scale,
+      [
+        [-78, -68, deckH],
+        [78, -68, deckH],
+        [78, -62, deckH + 4],
+        [-78, -62, deckH + 4],
+      ],
+      '#090d16',
+      'rgba(148, 163, 184, 0.32)',
+      0.8
+    );
 
-    // Expanding Liquid Gravity Shockwaves
+    // 3. Sculpted 3D Ergonomic Mouse with subtle drop shadow & scroll wheel groove
+    const [mx, my] = isoProject(ox, oy, 128 * scale, 48 * scale, 5 * scale);
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.rotate(-0.46);
+    // Cast shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+    ctx.beginPath();
+    ctx.ellipse(2 * scale, 4 * scale, 13 * scale, 20 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Contoured anodized mouse shell
+    const mGrad = ctx.createLinearGradient(-12 * scale, -18 * scale, 12 * scale, 18 * scale);
+    mGrad.addColorStop(0, '#4f46e5');
+    mGrad.addColorStop(0.5, '#1e1b4b');
+    mGrad.addColorStop(1, '#0f172a');
+    ctx.fillStyle = mGrad;
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.65)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 12 * scale, 19 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Metallic scroll wheel notch
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(-1.4 * scale, -11 * scale, 2.8 * scale, 6 * scale);
+    ctx.restore();
+
+    // 4. Main Anodized Display Lid + Live Multi-Pane Kernel & Cluster Screen
+    drawRealHudModule(
+      ctx,
+      ox,
+      oy,
+      scale,
+      {
+        u0: -96,
+        v0: -68,
+        z0: deckH + 3,
+        w: 192,
+        h: 128,
+        plane: 'u',
+        accent: 'cyan',
+        kind: 'mainDisplay',
+      },
+      t
+    );
+
+    // 5. Real-World Floating Holographic Telemetry Displays (bobbing gently out of phase)
+    const f1 = Math.sin(t * 1.3 + 0.6) * 4.5;
+    drawRealHudModule(
+      ctx,
+      ox,
+      oy,
+      scale,
+      {
+        u0: -138,
+        v0: -18,
+        z0: 44 + f1,
+        w: 78,
+        h: 84,
+        plane: 'v',
+        accent: 'violet',
+        kind: 'metrics',
+      },
+      t
+    );
+
+    const f2 = Math.sin(t * 1.2 + 1.8) * 3.8;
+    drawRealHudModule(
+      ctx,
+      ox,
+      oy,
+      scale,
+      {
+        u0: -52,
+        v0: -98,
+        z0: 148 + f2,
+        w: 146,
+        h: 24,
+        plane: 'u',
+        accent: 'cyan',
+        kind: 'toolbar',
+      },
+      t
+    );
+
+    const f3 = Math.sin(t * 1.4 + 3.1) * 4.5;
+    drawRealHudModule(
+      ctx,
+      ox,
+      oy,
+      scale,
+      {
+        u0: 114,
+        v0: -62,
+        z0: 84 + f3,
+        w: 96,
+        h: 48,
+        plane: 'u',
+        accent: 'cyan',
+        kind: 'storage',
+      },
+      t
+    );
+
+    const f4 = Math.sin(t * 1.25 + 4.4) * 4.8;
+    drawRealHudModule(
+      ctx,
+      ox,
+      oy,
+      scale,
+      {
+        u0: 114,
+        v0: -32,
+        z0: 8 + f4,
+        w: 98,
+        h: 72,
+        plane: 'u',
+        accent: 'violet',
+        kind: 'quantum',
+      },
+      t
+    );
+
+    ctx.restore();
+  }
+
+  function drawColorScene(ctx, t) {
+    const { w, h, cx, cy, boxMin, attractor, shockwaves } = sim;
+
+    ctx.fillStyle = '#070708';
+    ctx.fillRect(0, 0, w, h);
+
+    const fieldGlow = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(320, boxMin * 0.95));
+    fieldGlow.addColorStop(0, 'rgba(99, 102, 241, 0.24)');
+    fieldGlow.addColorStop(0.45, 'rgba(56, 189, 248, 0.12)');
+    fieldGlow.addColorStop(0.78, 'rgba(168, 85, 247, 0.08)');
+    fieldGlow.addColorStop(1, 'rgba(7, 7, 8, 0)');
+    ctx.fillStyle = fieldGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    const cursorHalo = ctx.createRadialGradient(attractor.x, attractor.y, 12, attractor.x, attractor.y, 260);
+    cursorHalo.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+    cursorHalo.addColorStop(0.5, 'rgba(168, 85, 247, 0.12)');
+    cursorHalo.addColorStop(1, 'rgba(7, 7, 8, 0)');
+    ctx.fillStyle = cursorHalo;
+    ctx.fillRect(0, 0, w, h);
+
+    drawIsometricWorkstation(ctx, cx, cy, boxMin, t);
+
     shockwaves.forEach((sw) => {
       ctx.beginPath();
       ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(28, 169, 238, ${sw.alpha})`;
+      ctx.strokeStyle = `rgba(56, 189, 248, ${sw.alpha})`;
       ctx.lineWidth = 2;
       ctx.stroke();
     });
@@ -322,7 +958,7 @@
       sim.pointer.x = x;
       sim.pointer.y = y;
       sim.pointer.active = true;
-      sim.cursorWake.push({ x, y, r: 165, life: 1.0 });
+      sim.cursorWake.push({ x, y, r: 170, life: 1.0 });
       if (sim.cursorWake.length > 26) sim.cursorWake.shift();
     };
 
@@ -373,7 +1009,7 @@
       // Strictly Black & White base
       mainCtx.save();
       mainCtx.setTransform(1, 0, 0, 1, 0, 0);
-      mainCtx.filter = 'grayscale(100%) contrast(1.16)';
+      mainCtx.filter = 'grayscale(100%) contrast(1.18)';
       mainCtx.drawImage(colorCanvas, 0, 0);
       mainCtx.filter = 'none';
       mainCtx.restore();
@@ -397,7 +1033,7 @@
       };
 
       if (sim.pointer.active) {
-        drawSpot(sim.pointer.x, sim.pointer.y, 215, 1.0);
+        drawSpot(sim.pointer.x, sim.pointer.y, 235, 1.0);
       }
       sim.cursorWake.forEach((wk) => {
         drawSpot(wk.x, wk.y, wk.r, Math.max(0, wk.life * 0.85));
@@ -406,7 +1042,7 @@
         maskCtx.beginPath();
         maskCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
         maskCtx.strokeStyle = `rgba(255, 255, 255, ${sw.alpha})`;
-        maskCtx.lineWidth = 44;
+        maskCtx.lineWidth = 48;
         maskCtx.stroke();
       });
 

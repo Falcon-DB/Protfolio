@@ -153,11 +153,11 @@
         <a href="#genesis" class="is-active" data-nav-target="genesis">/genesis</a>
         <a href="#whoami" data-nav-target="whoami">/whoami</a>
         <a href="#domains" data-nav-target="domains">/domains</a>
-        <button type="button" class="nav-upcoming" data-upcoming="/research">/research</button>
-        <button type="button" class="nav-upcoming" data-upcoming="/timeline">/timeline</button>
-        <button type="button" class="nav-upcoming" data-upcoming="/builds">/builds</button>
+        <a href="#research" data-nav-target="research">/research</a>
+        <a href="#timeline" data-nav-target="timeline">/timeline</a>
+        <a href="#builds" data-nav-target="builds">/builds</a>
         <button type="button" class="nav-upcoming" data-upcoming="/logs">/logs</button>
-        <button type="button" class="nav-upcoming" data-upcoming="/interface">/interface</button>
+        <a href="#interface" data-nav-target="interface">/interface</a>
       </nav>
 
       <div class="navbar-utilities">
@@ -181,17 +181,17 @@
       <a href="#genesis" class="is-active" data-nav-target="genesis">/genesis</a>
       <a href="#whoami" data-nav-target="whoami">/whoami</a>
       <a href="#domains" data-nav-target="domains">/domains</a>
-      <button type="button" class="nav-upcoming" data-upcoming="/research">/research</button>
-      <button type="button" class="nav-upcoming" data-upcoming="/timeline">/timeline</button>
-      <button type="button" class="nav-upcoming" data-upcoming="/builds">/builds</button>
+      <a href="#research" data-nav-target="research">/research</a>
+      <a href="#timeline" data-nav-target="timeline">/timeline</a>
+      <a href="#builds" data-nav-target="builds">/builds</a>
       <button type="button" class="nav-upcoming" data-upcoming="/logs">/logs</button>
-      <button type="button" class="nav-upcoming" data-upcoming="/interface">/interface</button>
+      <a href="#interface" data-nav-target="interface">/interface</a>
     </div>
   </header>
 
   <!-- STAGE 3: PRINCIPAL SYSTEMS / FAANG-GRADE MONOCHROME HERO -->
   <main id="genesis" class="hero-stage">
-    <canvas id="heroPhysicsCanvas" class="hero-bg-canvas" aria-label="Liquid gravitational spacetime field and Frostfalcon avatar"></canvas>
+    <canvas id="heroPhysicsCanvas" class="hero-bg-canvas" aria-label="Interactive isometric workstation and circuit network simulation"></canvas>
 
     <div class="hero-shell">
       <div class="hero-grid">
@@ -309,7 +309,7 @@
                 <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
               </svg>
             </button>
-            <button type="button" class="ghost-pill-btn" data-upcoming="/timeline">VIEW /timeline →</button>
+            <a href="#timeline" class="ghost-pill-btn">VIEW /timeline →</a>
           </div>
         </div>
 
@@ -325,6 +325,13 @@
 
   <!-- SECTION 3: /domains — INTERLOCKING CORE SKILLS OVERVIEW -->
   <section id="domains" class="domains-section">
+    <!-- Cinematic Upside-Down Monochrome Night Metropolis Hanging from the /whoami Separation Line -->
+    <div class="domains-skyline-backdrop" aria-hidden="true">
+      <div class="domains-skyline-spotlight"></div>
+      <canvas id="domainsSkylineCanvas" class="domains-skyline-canvas"></canvas>
+      <div class="domains-skyline-scrim"></div>
+    </div>
+
     <div class="domains-shell">
       <div class="domains-header-grid">
         <div class="domains-header">
@@ -508,11 +515,1527 @@
     </div>
   </section>
 
+  <!-- SECTION 4: /research — SPLIT BENTO RESEARCH LABORATORY OVERVIEW -->
+  <section id="research" class="research-section">
+    <div class="research-shell">
+      <div class="research-split">
+        <!-- Left Anchored Identity & Action Panel -->
+        <div class="research-left">
+          <div class="research-left-top">
+            <div class="kernel-line" style="margin-bottom: 16px;">
+              <span class="kernel-ts">[ 0.128400 ]</span>
+              <span class="kernel-mod">proc/research:</span>
+              <span class="kernel-msg">lab_overview :: roots_and_radiance</span>
+            </div>
+            <h2 class="research-headline">
+              <span class="headline-liquid">RESEARCH</span>
+              <span class="headline-sub">LABORATORY.</span>
+            </h2>
+            <p class="research-lead">
+              Multidisciplinary inquiries uniting quantum-classical architectures, circular waste optimization, and living cultural preservation.
+            </p>
+          </div>
+
+          <!-- Interactive Quantum & Circular Topology Visualizer -->
+          <div class="research-lab-viz" id="researchLabViz">
+            <div class="viz-topbar">
+              <span class="viz-dot" aria-hidden="true"></span>
+              <span id="vizTopLabel">Q-STATE // LIVE_TOPOLOGY</span>
+              <span class="viz-metric" id="vizTopMetric">COHERENCE: 99.4%</span>
+            </div>
+            <div class="viz-canvas-wrap">
+              <canvas id="researchLabCanvas" aria-label="Interactive quantum and circular topology simulation"></canvas>
+            </div>
+            <div class="viz-bottombar">
+              <span id="vizBottomMode">SUPERPOSITION · MONOCHROME IDLE</span>
+            </div>
+          </div>
+
+          <div class="research-left-footer">
+            <div class="kernel-spec-strip" style="margin-bottom: 18px;">
+              <span><strong>TRACKS</strong> 04 ACTIVE</span>
+              <span class="sep">|</span>
+              <span><strong>METHOD</strong> FORMAL → PROTOTYPE</span>
+            </div>
+            <button type="button" class="liquid-cta" id="exploreResearchBtn">
+              <span class="cta-sheen" aria-hidden="true"></span>
+              <span>Explore Research &amp; Findings</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Bento Overview + 2x2 Track Cards -->
+        <div class="research-right">
+          <div class="research-overview-card">
+            <p class="overview-lead">
+              Bridging foundational computational theory with sustainable resource systems and long-horizon cultural stewardship under Roots &amp; Radiance.
+            </p>
+            <p class="overview-body">
+              On the systems frontier, my work investigates quantum data encoding, hybrid query engines, and coherence-aware operating systems (Q-OS) designed to schedule heterogeneous classical and quantum workloads safely.
+            </p>
+            <p class="overview-body">
+              In parallel, applied environmental research models circular waste streams, energy-conscious compute allocation, and fault-tolerant OAIS archival infrastructure that protects regional heritage.
+            </p>
+          </div>
+
+          <div class="research-card-grid" aria-label="Research Tracks Overview">
+            <article class="research-card" data-accent="cyan" data-track="RES-01">
+              <div class="r-card-top">
+                <span class="research-icon-chip" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="8" ry="3" />
+                    <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                    <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                  </svg>
+                </span>
+                <span class="r-card-code">RES-01 // DATA MODEL</span>
+              </div>
+              <h3>QUANTUM DATABASE SYSTEMS</h3>
+              <p>
+                Amplitude-aware indexing, quantum data encoding frameworks, and hybrid relational–variational query routing architectures.
+              </p>
+              <span class="r-card-status">STATUS :: HYBRID QUERY ENGINE</span>
+            </article>
+
+            <article class="research-card" data-accent="violet" data-track="RES-02">
+              <div class="r-card-top">
+                <span class="research-icon-chip" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.2" />
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                </span>
+                <span class="r-card-code">RES-02 // RUNTIME</span>
+              </div>
+              <h3>QUANTUM-AWARE OS (Q-OS)</h3>
+              <p>
+                Coherence-bounded process scheduling, classical–quantum memory isolation, and error-mitigated kernel resource arbitration.
+              </p>
+              <span class="r-card-status">STATUS :: SCHEDULER ARCHITECTURE</span>
+            </article>
+
+            <article class="research-card" data-accent="emerald" data-track="RES-03">
+              <div class="r-card-top">
+                <span class="research-icon-chip" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22v-9" />
+                    <path d="M12 13c-4.5 0-8-3.2-8-7.5C8.5 5.5 12 8.7 12 13Z" />
+                    <path d="M12 15c4.2 0 7.5-3 7.5-7-4.2 0-7.5 3-7.5 7Z" />
+                  </svg>
+                </span>
+                <span class="r-card-code">RES-03 // ECOLOGY</span>
+              </div>
+              <h3>CIRCULAR RESOURCE MODELS</h3>
+              <p>
+                Sustainable waste-recovery routing, circular material flow optimization, and low-footprint telemetry pipelines.
+              </p>
+              <span class="r-card-status">STATUS :: FIELD VALIDATION</span>
+            </article>
+
+            <article class="research-card" data-accent="amber" data-track="RES-04">
+              <div class="r-card-top">
+                <span class="research-icon-chip" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l7-4 7 4v14" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
+                </span>
+                <span class="r-card-code">RES-04 // HERITAGE</span>
+              </div>
+              <h3>CULTURAL PRESERVATION</h3>
+              <p>
+                Tamper-evident OAIS preservation schemas, multilingual heritage metadata graphs, and durable archival storage systems.
+              </p>
+              <span class="r-card-status">STATUS :: PRESERVATION SPEC</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED WHITE STRIP: /logs — THE INTELLECTUAL JOURNAL -->
+  <section id="logsStrip" class="logs-journal-strip" aria-label="Intellectual Journal and Community Chronicles">
+    <!-- Monochrome Hand-Inked Community & Journal Doodle Mural Backdrop -->
+    <div class="logs-doodle-backdrop" aria-hidden="true">
+      <div class="logs-doodle-glow"></div>
+      <svg class="logs-doodle-svg" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Seamless 360x280 dense monochrome editorial doodle tile -->
+          <pattern id="logsDoodleTile" width="360" height="280" patternUnits="userSpaceOnUse">
+            <!-- Soft ink filler blobs & dark patches giving mural contrast like reference -->
+            <circle cx="42" cy="46" r="26" fill="rgba(9,9,11,0.28)" />
+            <rect x="134" y="18" width="44" height="52" rx="14" fill="rgba(9,9,11,0.32)" />
+            <circle cx="294" cy="54" r="30" fill="rgba(9,9,11,0.32)" />
+            <circle cx="96" cy="212" r="28" fill="rgba(9,9,11,0.30)" />
+            <rect x="208" y="182" width="52" height="46" rx="18" fill="rgba(9,9,11,0.32)" />
+
+            <!-- 1. Round smiling mascot (top-left) -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="42" cy="46" r="22" fill="#f5f5f7" />
+              <path d="M 24 34 C 30 22, 54 22, 60 34" fill="rgba(9,9,11,0.46)" />
+              <circle cx="35" cy="45" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="49" cy="45" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 36 53 Q 42 58 48 53" />
+            </g>
+
+            <!-- 2. Open Field Notebook Doodle -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="74" y="20" width="46" height="38" rx="6" fill="#f5f5f7" />
+              <line x1="97" y1="22" x2="97" y2="56" />
+              <line x1="81" y1="30" x2="92" y2="30" />
+              <line x1="81" y1="38" x2="91" y2="38" />
+              <line x1="103" y1="30" x2="113" y2="30" />
+              <line x1="103" y1="38" x2="112" y2="38" />
+              <circle cx="108" cy="47" r="2.5" fill="rgba(9,9,11,0.48)" />
+            </g>
+
+            <!-- 3. Dark-Hooded Thinking Buddy (top-center-left) -->
+            <g stroke="rgba(9,9,11,0.56)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 134 62 C 134 30, 178 30, 178 62 Z" fill="rgba(9,9,11,0.46)" />
+              <circle cx="156" cy="44" r="15" fill="#f5f5f7" />
+              <path d="M 149 41 L 152 44 M 163 41 L 160 44" />
+              <path d="M 151 50 Q 156 53 161 50" />
+              <path d="M 146 25 L 150 18 M 166 25 L 162 18" />
+            </g>
+
+            <!-- 4. Quirky Ghost / Cloud Spirit + 5-petal Daisy -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 198 76 L 198 44 A 18 18 0 0 1 234 44 L 234 76 L 226 70 L 216 76 L 206 70 Z" fill="#f5f5f7" />
+              <circle cx="210" cy="46" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <circle cx="222" cy="46" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <path d="M 213 54 Q 216 57 219 54" />
+              <!-- Flower -->
+              <circle cx="256" cy="34" r="6" fill="#f5f5f7" />
+              <circle cx="266" cy="40" r="6" fill="#f5f5f7" />
+              <circle cx="262" cy="50" r="6" fill="#f5f5f7" />
+              <circle cx="250" cy="50" r="6" fill="#f5f5f7" />
+              <circle cx="246" cy="40" r="6" fill="#f5f5f7" />
+              <circle cx="256" cy="43" r="4.5" fill="rgba(9,9,11,0.52)" />
+            </g>
+
+            <!-- 5. Cat-Ear / Owl Emblem Character (top-right) -->
+            <g stroke="rgba(9,9,11,0.56)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 278 36 L 284 22 L 296 32 L 308 32 L 320 22 L 326 36 A 24 24 0 1 1 278 36 Z" fill="rgba(9,9,11,0.46)" />
+              <ellipse cx="302" cy="52" rx="18" ry="13" fill="#f5f5f7" />
+              <circle cx="295" cy="51" r="2.3" fill="rgba(9,9,11,0.65)" />
+              <circle cx="309" cy="51" r="2.3" fill="rgba(9,9,11,0.65)" />
+              <path d="M 299 57 L 302 60 L 305 57" />
+            </g>
+
+            <!-- 6. Square Robot / Terminal Face (middle-left) -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="18" y="88" width="44" height="40" rx="10" fill="#f5f5f7" />
+              <line x1="40" y1="88" x2="40" y2="78" />
+              <circle cx="40" cy="76" r="3.2" fill="rgba(9,9,11,0.52)" />
+              <rect x="27" y="99" width="8" height="6" rx="2" fill="rgba(9,9,11,0.56)" />
+              <rect x="45" y="99" width="8" height="6" rx="2" fill="rgba(9,9,11,0.56)" />
+              <path d="M 32 114 L 48 114" />
+            </g>
+
+            <!-- 7. Ink Brush & Thought-Spark Cluster (center-left) -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="78" y="86" width="22" height="48" rx="4" fill="#f5f5f7" />
+              <line x1="78" y1="100" x2="100" y2="100" />
+              <path d="M 83 86 L 83 72 L 89 76 L 95 72 L 95 86" fill="rgba(9,9,11,0.44)" />
+              <circle cx="89" cy="112" r="2" fill="rgba(9,9,11,0.58)" />
+              <!-- Concentric spiral doodle -->
+              <circle cx="132" cy="114" r="18" fill="#f5f5f7" />
+              <circle cx="132" cy="114" r="11" />
+              <circle cx="132" cy="114" r="4" fill="rgba(9,9,11,0.52)" />
+            </g>
+
+            <!-- 8. Smiling Sprout / Botanical Leaf Buddy (center) -->
+            <g stroke="rgba(9,9,11,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="186" cy="118" r="22" fill="#f5f5f7" />
+              <path d="M 186 96 C 186 84, 174 78, 168 82 C 172 90, 180 94, 186 96 Z" fill="rgba(9,9,11,0.44)" />
+              <path d="M 186 96 C 188 82, 200 78, 206 82 C 202 90, 194 94, 186 96 Z" fill="rgba(9,9,11,0.44)" />
+              <circle cx="178" cy="116" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="194" cy="116" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 180 125 Q 186 130 192 125" />
+            </g>
+
+            <!-- 9. Tall Pill Character + Zigzag Badge (center-right) -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="224" y="88" width="40" height="60" rx="18" fill="#f5f5f7" />
+              <path d="M 224 114 L 264 114" />
+              <circle cx="237" cy="102" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <circle cx="251" cy="102" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <path d="M 239 107 Q 244 111 249 107" />
+              <line x1="234" y1="124" x2="254" y2="124" />
+              <line x1="234" y1="132" x2="250" y2="132" />
+            </g>
+
+            <!-- 10. Beanie Mascot + Speech Bubble (right) -->
+            <g stroke="rgba(9,9,11,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 282 108 L 328 108 C 334 108, 338 112, 338 118 L 338 134 C 338 140, 334 144, 328 144 L 302 144 L 292 152 L 294 144 L 282 144 C 276 144, 272 140, 272 134 L 272 118 C 272 112, 276 108, 282 108 Z" fill="#f5f5f7" />
+              <circle cx="294" cy="126" r="2" fill="rgba(9,9,11,0.58)" />
+              <circle cx="305" cy="126" r="2" fill="rgba(9,9,11,0.58)" />
+              <circle cx="316" cy="126" r="2" fill="rgba(9,9,11,0.58)" />
+            </g>
+
+            <!-- 11. Bottom Row Dense Character & Scribble Mix -->
+            <g stroke="rgba(9,9,11,0.54)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Bottom-left spiky crown buddy -->
+              <path d="M 20 170 L 28 156 L 38 166 L 48 156 L 58 166 L 66 156 L 74 170 L 74 202 L 20 202 Z" fill="#f5f5f7" />
+              <circle cx="38" cy="182" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="56" cy="182" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 41 190 Q 47 194 53 190" />
+
+              <!-- Bottom-center dark-top round spirit -->
+              <circle cx="110" cy="194" r="24" fill="#f5f5f7" />
+              <path d="M 86 192 A 24 24 0 0 1 134 192 Z" fill="rgba(9,9,11,0.48)" />
+              <circle cx="102" cy="186" r="2.4" fill="#f5f5f7" />
+              <circle cx="118" cy="186" r="2.4" fill="#f5f5f7" />
+              <path d="M 103 202 Q 110 208 117 202" />
+
+              <!-- Bottom-center square note block -->
+              <rect x="148" y="166" width="46" height="48" rx="8" fill="#f5f5f7" />
+              <circle cx="162" cy="184" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="180" cy="184" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <rect x="163" y="194" width="16" height="6" rx="3" fill="rgba(9,9,11,0.45)" />
+
+              <!-- Bottom-right helmet / bunny-hat character -->
+              <circle cx="234" cy="204" r="22" fill="#f5f5f7" />
+              <path d="M 218 186 L 214 166 L 228 178 M 250 186 L 254 166 L 240 178" fill="rgba(9,9,11,0.42)" />
+              <circle cx="227" cy="202" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="241" cy="202" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 230 211 Q 234 214 238 211" />
+
+              <!-- Bottom-right ink star, flower & capsule buddy -->
+              <rect x="274" y="170" width="42" height="52" rx="14" fill="#f5f5f7" />
+              <circle cx="288" cy="188" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="302" cy="188" r="2.2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 289 198 Q 295 203 301 198" />
+              <circle cx="338" cy="196" r="16" fill="#f5f5f7" />
+              <circle cx="338" cy="196" r="8" />
+
+              <!-- Bottom-most peeking strip characters & botanical leaves (for vertical seamless density) -->
+              <circle cx="48" cy="248" r="22" fill="#f5f5f7" />
+              <circle cx="41" cy="246" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <circle cx="55" cy="246" r="2.1" fill="rgba(9,9,11,0.65)" />
+              <path d="M 43 254 Q 48 258 53 254" />
+
+              <rect x="92" y="232" width="52" height="36" rx="10" fill="#f5f5f7" />
+              <line x1="102" y1="244" x2="134" y2="244" />
+              <line x1="102" y1="254" x2="126" y2="254" />
+
+              <circle cx="182" cy="248" r="20" fill="#f5f5f7" />
+              <circle cx="176" cy="246" r="2" fill="rgba(9,9,11,0.65)" />
+              <circle cx="188" cy="246" r="2" fill="rgba(9,9,11,0.65)" />
+              <path d="M 178 254 L 186 254" />
+
+              <circle cx="242" cy="252" r="18" fill="rgba(9,9,11,0.36)" />
+              <circle cx="296" cy="248" r="22" fill="#f5f5f7" />
+              <path d="M 289 246 L 293 249 M 303 246 L 299 249" />
+              <path d="M 291 255 Q 296 259 301 255" />
+            </g>
+
+            <!-- Tiny decorative filler stars & ink pebbles filling blank gaps like the reference -->
+            <g fill="rgba(9,9,11,0.44)">
+              <circle cx="122" cy="64" r="3" />
+              <circle cx="256" cy="74" r="2.8" />
+              <circle cx="344" cy="48" r="3.5" />
+              <circle cx="346" cy="158" r="3" />
+              <circle cx="152" cy="148" r="3" />
+              <circle cx="72" cy="150" r="2.8" />
+              <circle cx="204" cy="154" r="3.2" />
+              <circle cx="12" cy="148" r="3" />
+              <circle cx="340" cy="244" r="3.4" />
+            </g>
+          </pattern>
+        </defs>
+
+        <!-- Full-bleed repeating dense monochrome doodle mural -->
+        <rect x="0" y="0" width="1440" height="280" fill="url(#logsDoodleTile)" />
+      </svg>
+      <div class="logs-doodle-scrim"></div>
+    </div>
+
+    <div class="role-spec-container logs-strip-foreground">
+      <div class="logs-head-row">
+        <div>
+          <span class="roots-kicker">JOURNAL // /LOGS · FIELD DISPATCHES</span>
+          <h3 class="logs-title">
+            The Intellectual Journal.
+            <span>Technical Notes, Sustainability &amp; Community Logs.</span>
+          </h3>
+        </div>
+
+        <div class="roots-strip-action">
+          <button type="button" class="strip-cta-dark" id="exploreLogsBtn">
+            <span>Read /logs &amp; Dispatches</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <span class="roots-btn-meta">BLOG &amp; ARCHIVES // SPEC COMING SOON</span>
+        </div>
+      </div>
+
+      <div class="logs-columns" aria-label="Featured Journal Pillars">
+        <div class="logs-col">
+          <span class="logs-col-tag">01 // TREASURER</span>
+          <strong>Boichitro Welfare Assoc.</strong>
+          <p>Grassroots governance, budgeting &amp; community event stewardship.</p>
+        </div>
+        <div class="logs-col">
+          <span class="logs-col-tag">02 // SUPERVISOR</span>
+          <strong>Sustainovate</strong>
+          <p>Waste management field execution &amp; environmental problem-solving.</p>
+        </div>
+        <div class="logs-col">
+          <span class="logs-col-tag">03 // CO-FOUNDER</span>
+          <strong>Roots &amp; Radiance</strong>
+          <p>Uniting resilient engineering, sustainability &amp; cultural stewardship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: /timeline — CHRONOLOGICAL DELIVERY & ALLOCATION TELEMETRY -->
+  <section id="timeline" class="timeline-section">
+    <!-- Seamless Technical Circuit & Architecture Schematic Backdrop -->
+    <div class="timeline-schematic-backdrop" aria-hidden="true">
+      <div class="timeline-spotlight"></div>
+      <svg class="timeline-schematic-svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Fine 24px minor / 120px major blueprint grid -->
+          <pattern id="tlGridMinor" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" stroke="rgba(255,255,255,0.032)" stroke-width="0.6" />
+          </pattern>
+          <pattern id="tlGridMajor" width="120" height="120" patternUnits="userSpaceOnUse">
+            <rect width="120" height="120" fill="url(#tlGridMinor)" />
+            <path d="M 120 0 L 0 0 0 120" stroke="rgba(255,255,255,0.075)" stroke-width="0.8" />
+            <path d="M -3 0 L 3 0 M 0 -3 L 0 3" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" />
+          </pattern>
+
+          <!-- Reusable 16-pin DIP IC Package -->
+          <g id="schDip16">
+            <rect x="0" y="0" width="96" height="44" rx="2" fill="rgba(10,10,13,0.75)" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <path d="M 0 16 A 6 6 0 0 1 0 28" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <line x1="12" y1="-10" x2="12" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="24" y1="-10" x2="24" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="36" y1="-10" x2="36" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="48" y1="-10" x2="48" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="60" y1="-10" x2="60" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="72" y1="-10" x2="72" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="84" y1="-10" x2="84" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="12" y1="44" x2="12" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="24" y1="44" x2="24" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="36" y1="44" x2="36" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="48" y1="44" x2="48" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="60" y1="44" x2="60" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="72" y1="44" x2="72" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="84" y1="44" x2="84" y2="54" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+          </g>
+
+          <!-- Reusable Vertical 20-pin IC Block -->
+          <g id="schIcVert">
+            <rect x="0" y="0" width="54" height="108" rx="2" fill="rgba(10,10,13,0.75)" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <rect x="6" y="6" width="42" height="96" stroke="rgba(255,255,255,0.12)" stroke-width="0.7" />
+            <path d="M 21 0 A 6 6 0 0 0 33 0" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <g stroke="rgba(255,255,255,0.28)" stroke-width="0.9">
+              <line x1="-12" y1="14" x2="0" y2="14" /><line x1="-12" y1="26" x2="0" y2="26" />
+              <line x1="-12" y1="38" x2="0" y2="38" /><line x1="-12" y1="50" x2="0" y2="50" />
+              <line x1="-12" y1="62" x2="0" y2="62" /><line x1="-12" y1="74" x2="0" y2="74" />
+              <line x1="-12" y1="86" x2="0" y2="86" /><line x1="-12" y1="98" x2="0" y2="98" />
+              <line x1="54" y1="14" x2="66" y2="14" /><line x1="54" y1="26" x2="66" y2="26" />
+              <line x1="54" y1="38" x2="66" y2="38" /><line x1="54" y1="50" x2="66" y2="50" />
+              <line x1="54" y1="62" x2="66" y2="62" /><line x1="54" y1="74" x2="66" y2="74" />
+              <line x1="54" y1="86" x2="66" y2="86" /><line x1="54" y1="98" x2="66" y2="98" />
+            </g>
+          </g>
+
+          <!-- Reusable QFP Processor / Controller Block -->
+          <g id="schQfp">
+            <rect x="0" y="0" width="84" height="84" rx="3" fill="rgba(10,10,13,0.78)" stroke="rgba(255,255,255,0.36)" stroke-width="1.05" />
+            <rect x="10" y="10" width="64" height="64" rx="1.5" stroke="rgba(255,255,255,0.14)" stroke-width="0.7" />
+            <circle cx="16" cy="16" r="2.2" fill="rgba(255,255,255,0.34)" />
+            <g stroke="rgba(255,255,255,0.28)" stroke-width="0.85">
+              <line x1="18" y1="-12" x2="18" y2="0" /><line x1="30" y1="-12" x2="30" y2="0" />
+              <line x1="42" y1="-12" x2="42" y2="0" /><line x1="54" y1="-12" x2="54" y2="0" />
+              <line x1="66" y1="-12" x2="66" y2="0" />
+              <line x1="18" y1="84" x2="18" y2="96" /><line x1="30" y1="84" x2="30" y2="96" />
+              <line x1="42" y1="84" x2="42" y2="96" /><line x1="54" y1="84" x2="54" y2="96" />
+              <line x1="66" y1="84" x2="66" y2="96" />
+              <line x1="-12" y1="18" x2="0" y2="18" /><line x1="-12" y1="30" x2="0" y2="30" />
+              <line x1="-12" y1="42" x2="0" y2="42" /><line x1="-12" y1="54" x2="0" y2="54" />
+              <line x1="-12" y1="66" x2="0" y2="66" />
+              <line x1="84" y1="18" x2="96" y2="18" /><line x1="84" y1="30" x2="96" y2="30" />
+              <line x1="84" y1="42" x2="96" y2="42" /><line x1="84" y1="54" x2="96" y2="54" />
+              <line x1="84" y1="66" x2="96" y2="66" />
+            </g>
+          </g>
+
+          <!-- Reusable Resistor (Horizontal & Vertical), Capacitor, AND Gate, Ground -->
+          <g id="schResH">
+            <path d="M 0 0 L 8 0 L 11 -5 L 17 5 L 23 -5 L 29 5 L 35 -5 L 41 5 L 44 0 L 52 0" stroke="rgba(255,255,255,0.34)" stroke-width="0.95" />
+          </g>
+          <g id="schResV">
+            <path d="M 0 0 L 0 8 L -5 11 L 5 17 L -5 23 L 5 29 L -5 35 L 5 41 L 0 44 L 0 52" stroke="rgba(255,255,255,0.34)" stroke-width="0.95" />
+          </g>
+          <g id="schCap">
+            <path d="M 0 0 L 0 10 M -8 10 L 8 10 M -8 16 L 8 16 M 0 16 L 0 26" stroke="rgba(255,255,255,0.34)" stroke-width="0.95" />
+          </g>
+          <g id="schGate">
+            <path d="M 0 0 L 14 0 A 14 14 0 0 1 14 28 L 0 28 Z" fill="rgba(10,10,13,0.7)" stroke="rgba(255,255,255,0.34)" stroke-width="0.95" />
+            <line x1="-10" y1="8" x2="0" y2="8" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <line x1="-10" y1="20" x2="0" y2="20" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+            <circle cx="31" cy="14" r="2.6" stroke="rgba(255,255,255,0.34)" stroke-width="0.9" />
+            <line x1="33.6" y1="14" x2="46" y2="14" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+          </g>
+          <g id="schGnd">
+            <path d="M 0 0 L 0 9 M -9 9 L 9 9 M -6 13 L 6 13 M -3 17 L 3 17" stroke="rgba(255,255,255,0.34)" stroke-width="0.95" />
+          </g>
+        </defs>
+
+        <!-- Layer 1: Blueprint Coordinate Grid -->
+        <rect width="1440" height="960" fill="url(#tlGridMajor)" />
+
+        <!-- Layer 2: Schematic Partition Borders (Controller / Storage / Sustainability / Horizon) -->
+        <g stroke="rgba(255,255,255,0.16)" stroke-width="0.85">
+          <rect x="28" y="24" width="440" height="278" />
+          <rect x="484" y="24" width="452" height="252" />
+          <rect x="952" y="24" width="460" height="304" />
+          <rect x="28" y="318" width="388" height="316" />
+          <rect x="432" y="292" width="504" height="342" stroke-dasharray="5 4" />
+          <rect x="952" y="344" width="460" height="320" />
+          <rect x="28" y="650" width="664" height="284" />
+          <rect x="708" y="680" width="704" height="254" />
+        </g>
+
+        <!-- Layer 3: Section & Subsystem Reference Labels -->
+        <g font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="0.09em" fill="rgba(255,255,255,0.28)">
+          <text x="48" y="42">SUBSYS_01 // DB_WAL</text>
+          <text x="500" y="42">CLOCK_PLL // 2024_2026</text>
+          <text x="968" y="42">CIRCULAR_PWR // ECO_BUS</text>
+          <text x="48" y="336">CTRL // KERNEL_MUX</text>
+          <text x="448" y="310">BUS_MATRIX // TRACE</text>
+          <text x="968" y="362">EXP // FIELD_IO</text>
+          <text x="86" y="668">LEDGER // AUDIT_REG</text>
+          <text x="748" y="698">HORIZON // Q_SCHED</text>
+
+          <text x="166" y="138" font-size="7">U1 · LSM_IDX</text>
+          <text x="646" y="148" font-size="7">U2 · SYNC_PLL</text>
+          <text x="1146" y="156" font-size="7">U3 · ECO_LOOP</text>
+          <text x="180" y="468" font-size="7">U4 · SYS_CPU</text>
+          <text x="642" y="462" font-size="7">U5 · TRACE_ALU</text>
+          <text x="1156" y="514" font-size="7">U6 · FIELD_IO</text>
+          <text x="278" y="806" font-size="7">U7 · AUDIT_ROM</text>
+          <text x="1038" y="814" font-size="7">U8 · Q_KERNEL</text>
+        </g>
+
+        <!-- Layer 4: Parallel Address/Data Bus Routing & Chamfered PCB Traces -->
+        <g stroke="rgba(255,255,255,0.18)" stroke-width="0.9">
+          <!-- Top horizontal multi-lane bus -->
+          <path d="M 48 84 L 220 84 L 236 100 L 448 100 M 48 92 L 214 92 L 230 108 L 448 108 M 48 100 L 208 100 L 224 116 L 448 116" />
+          <path d="M 498 112 L 620 112 M 498 122 L 620 122 M 498 132 L 620 132 M 728 112 L 916 112 M 728 124 L 916 124" />
+          <path d="M 970 96 L 1120 96 L 1136 112 L 1384 112 M 970 106 L 1114 106 L 1130 122 L 1384 122 M 970 186 L 1384 186" />
+
+          <!-- Mid-quadrant buses & crossbars -->
+          <path d="M 52 384 L 154 384 M 52 396 L 154 396 M 52 408 L 154 408 M 262 384 L 392 384 M 262 396 L 392 396 M 262 408 L 392 408" />
+          <path d="M 208 346 L 208 408 M 220 346 L 220 408 M 208 516 L 208 606 M 220 516 L 220 606" />
+          <path d="M 448 364 L 614 364 M 448 376 L 614 376 M 448 388 L 614 388 M 726 364 L 918 364 M 726 376 L 918 376 M 726 492 L 918 492" />
+          <path d="M 974 424 L 1126 424 M 974 436 L 1126 436 M 1204 424 L 1386 424 M 1204 436 L 1386 436 M 1204 548 L 1386 548" />
+
+          <!-- Inter-quadrant cross-board spinal trunks -->
+          <path d="M 416 218 L 520 218 L 538 236 L 952 236" />
+          <path d="M 416 226 L 514 226 L 532 244 L 952 244" />
+          <path d="M 380 582 L 986 582 L 1004 600 L 1380 600" />
+          <path d="M 380 590 L 980 590 L 998 608 L 1380 608" />
+
+          <!-- Bottom expansion & core trunks -->
+          <path d="M 54 736 L 250 736 M 54 748 L 250 748 M 370 736 L 664 736 M 370 748 L 664 748" />
+          <path d="M 730 756 L 1012 756 M 730 768 L 1012 768 M 1124 756 L 1388 756 M 1124 768 L 1388 768 M 1124 842 L 1388 842" />
+          <path d="M 88 260 L 88 614 M 98 260 L 98 614 M 1334 152 L 1334 648 M 1344 152 L 1344 648" />
+        </g>
+
+        <!-- Layer 5: Placed IC Packages, Logic Gates, Resistors, Capacitors & Grounds -->
+        <use href="#schDip16" x="148" y="114" />
+        <use href="#schDip16" x="626" y="122" />
+        <use href="#schIcVert" x="1136" y="96" />
+        <use href="#schQfp" x="166" y="420" />
+        <use href="#schQfp" x="626" y="414" />
+        <use href="#schIcVert" x="1138" y="454" />
+        <use href="#schDip16" x="262" y="778" />
+        <use href="#schQfp" x="1026" y="768" />
+
+        <!-- Passive components & logic gates across sub-circuits -->
+        <use href="#schResH" x="64" y="186" />
+        <use href="#schResH" x="320" y="186" />
+        <use href="#schResV" x="396" y="88" />
+        <use href="#schCap" x="128" y="216" />
+        <use href="#schCap" x="564" y="188" />
+        <use href="#schCap" x="1264" y="210" />
+        <use href="#schGate" x="524" y="82" />
+        <use href="#schGate" x="816" y="168" />
+        <use href="#schGate" x="1014" y="218" />
+        <use href="#schGate" x="486" y="446" />
+        <use href="#schGate" x="818" y="446" />
+        <use href="#schGate" x="1018" y="492" />
+        <use href="#schResH" x="72" y="546" />
+        <use href="#schResH" x="138" y="844" />
+        <use href="#schResH" x="816" y="844" />
+        <use href="#schResV" x="1286" y="744" />
+        <use href="#schCap" x="478" y="820" />
+        <use href="#schCap" x="920" y="810" />
+        <use href="#schGnd" x="128" y="244" />
+        <use href="#schGnd" x="564" y="216" />
+        <use href="#schGnd" x="1264" y="238" />
+        <use href="#schGnd" x="478" y="848" />
+        <use href="#schGnd" x="920" y="838" />
+
+        <!-- Junction solder nodes -->
+        <g fill="rgba(255,255,255,0.4)">
+          <circle cx="220" cy="84" r="2" /><circle cx="320" cy="186" r="2" />
+          <circle cx="524" cy="112" r="2" /><circle cx="816" cy="182" r="2" />
+          <circle cx="1136" cy="112" r="2" /><circle cx="1334" cy="186" r="2" />
+          <circle cx="208" cy="384" r="2" /><circle cx="626" cy="376" r="2" />
+          <circle cx="986" cy="582" r="2" /><circle cx="1138" cy="436" r="2" />
+          <circle cx="250" cy="736" r="2" /><circle cx="1012" cy="756" r="2" />
+        </g>
+
+        <!-- Layer 6: Subtle Animated Signal Bus Telemetry Pulses -->
+        <path class="tl-trace-pulse" d="M 48 84 L 220 84 L 236 100 L 448 100 M 416 218 L 520 218 L 538 236 L 952 236" />
+        <path class="tl-trace-pulse is-delayed" d="M 380 582 L 986 582 L 1004 600 L 1380 600" />
+        <path class="tl-trace-pulse is-slow" d="M 54 736 L 250 736 L 370 736 L 664 736 M 730 756 L 1388 756" />
+      </svg>
+      <div class="timeline-scrim"></div>
+    </div>
+
+    <div class="timeline-shell">
+      <div class="domains-header-grid">
+        <div class="domains-header">
+          <div class="kernel-line" style="margin-bottom: 14px;">
+            <span class="kernel-ts">[ 0.168200 ]</span>
+            <span class="kernel-mod">sys/timeline:</span>
+            <span class="kernel-msg">chronological_telemetry :: overview</span>
+          </div>
+          <h2 class="domains-headline">
+            <span class="headline-liquid">The Evolution.</span>
+            <span class="headline-sub">Chronology of Craft.</span>
+          </h2>
+          <p class="domains-lead">
+            A structured delivery timeline mapping technical engineering foundations, sustainability domain leadership, strategic execution, and community governance from 2024 forward.
+          </p>
+        </div>
+
+        <aside class="domains-telemetry-card" aria-label="Timeline Telemetry Summary">
+          <div class="telemetry-head">
+            <span class="telemetry-dot"></span>
+            <span>CHRONOLOGY // 2024 → FUTURE</span>
+            <span class="telemetry-badge">7 MILESTONES</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="t-label">ORIGIN (2024)</span>
+              <span class="t-val">Database Developer</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">DOMAIN LEAD</span>
+              <span class="t-val">UrbanECO &amp; Sustainovate</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">STRATEGY &amp; TRUST</span>
+              <span class="t-val">RaQuadrent · Boichitro</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">HORIZON</span>
+              <span class="t-val">Infra &amp; Frontier R&amp;D</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 3-Panel Synchronized Metrics Dashboard (Gantt + Intensity Bars + Allocation Pie) -->
+      <div class="timeline-dashboard" id="timelineDashboard">
+        <!-- Panel 1: Chronological Gantt Delivery Timeline -->
+        <div class="tl-panel tl-gantt-panel">
+          <div class="tl-panel-head">
+            <span class="tl-panel-title">DELIVERY TIMELINE // MILESTONE SPAN</span>
+            <span class="tl-panel-sub">HOVER ROW OR BAR TO TRACE TELEMETRY</span>
+          </div>
+
+          <div class="tl-gantt-axis" aria-hidden="true">
+            <span class="tl-axis-spacer"></span>
+            <div class="tl-axis-ticks">
+              <span>2024 Q1</span>
+              <span>2024 Q3</span>
+              <span>2025 Q1</span>
+              <span>2025 Q3</span>
+              <span>2026 Q1</span>
+              <span>2026 Q3</span>
+              <span>LONG TERM</span>
+            </div>
+          </div>
+
+          <div class="tl-gantt-rows" role="list" aria-label="Chronological Career and Vision Timeline">
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-1" data-accent="cyan" data-summary="2024 // ENGINEERING FOUNDATION — Database Developer: relational schemas, WAL reliability & indexing foundations.">
+              <span class="tl-row-label"><strong>2024</strong> · Database Dev</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 1%; width: 28%;"><i class="tl-bar-tag">12 mo</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-2" data-accent="lime" data-summary="2024–2025 // URBAN_ECO LIVING — Reimagining creative waste disposal & sustainable circular innovation.">
+              <span class="tl-row-label"><strong>24–25</strong> · UrbanECO</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 14%; width: 30%;"><i class="tl-bar-tag">11 mo</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-3" data-accent="violet" data-summary="2025+ // ROOTS & RADIANCE — Emerging philosophy uniting engineering, cultural heritage & sustainability.">
+              <span class="tl-row-label"><strong>2025+</strong> · Roots &amp; Radiance</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 26%; width: 56%;"><i class="tl-bar-tag">ongoing</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-4" data-accent="emerald" data-summary="MAY 2025–2026 // SUSTAINOVATE — Waste Management Domain Lead executing practical environmental solutions.">
+              <span class="tl-row-label"><strong>25–26</strong> · Sustainovate</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 41%; width: 33%;"><i class="tl-bar-tag">12 mo</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-5" data-accent="amber" data-summary="2026 // RAQUADRENT ENERGY — Strategic thinking, market development & organizational systems internship.">
+              <span class="tl-row-label"><strong>2026</strong> · RaQuadrent</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 56%; width: 22%;"><i class="tl-bar-tag">8 mo</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-6" data-accent="crimson" data-summary="MAY 2026+ // BOICHITRO WELFARE — Treasurer managing finances & operations across 3 independent events.">
+              <span class="tl-row-label"><strong>2026+</strong> · Boichitro</span>
+              <div class="tl-track">
+                <span class="tl-bar" style="left: 68%; width: 24%;"><i class="tl-bar-tag">3 events</i></span>
+              </div>
+            </div>
+
+            <div class="tl-gantt-row" role="listitem" data-tl-id="tl-7" data-accent="orange" data-summary="FUTURE // LONG-TERM DIRECTION — Foundational data infrastructure, frontier computing & sustainable R&D.">
+              <span class="tl-row-label"><strong>FUTURE</strong> · Long Term</span>
+              <div class="tl-track">
+                <span class="tl-bar is-dashed" style="left: 78%; width: 21%;"><i class="tl-bar-tag">horizon</i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-inspector">
+            <span class="inspector-pulse" id="tlInspectorDot"></span>
+            <span class="inspector-text" id="tlInspectorText">TRACE_IDLE // 7 CHRONOLOGICAL CHAPTERS · HOVER ANY ROW, COLUMN, OR SLICE</span>
+          </div>
+        </div>
+
+        <!-- Bottom 2-Column Analytics: Duration Bars + Allocation Pie -->
+        <div class="tl-bottom-grid">
+          <!-- Bottom-Left: Intensity / Tenure per Phase Bar Chart -->
+          <div class="tl-panel tl-bar-panel">
+            <div class="tl-panel-head">
+              <span class="tl-panel-title">TENURE INTENSITY // PHASE DEPTH</span>
+              <span class="tl-panel-sub">INDEXED MONTHS / WEIGHT</span>
+            </div>
+
+            <div class="tl-bars-stage">
+              <div class="tl-y-axis" aria-hidden="true">
+                <span>18m</span>
+                <span>12m</span>
+                <span>6m</span>
+                <span>0m</span>
+              </div>
+              <div class="tl-bars-wrap">
+                <button type="button" class="tl-bar-col" data-tl-id="tl-1" data-accent="cyan" aria-label="2024 Database Developer tenure">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 68%;"></span></span>
+                  <span class="tl-col-lbl">DB Dev</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-2" data-accent="lime" aria-label="UrbanECO Living tenure">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 58%;"></span></span>
+                  <span class="tl-col-lbl">UrbanECO</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-3" data-accent="violet" aria-label="Roots and Radiance span">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 88%;"></span></span>
+                  <span class="tl-col-lbl">R&amp;R</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-4" data-accent="emerald" aria-label="Sustainovate tenure">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 72%;"></span></span>
+                  <span class="tl-col-lbl">Sustain.</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-5" data-accent="amber" aria-label="RaQuadrent Energy tenure">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 46%;"></span></span>
+                  <span class="tl-col-lbl">RaQuad.</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-6" data-accent="crimson" aria-label="Boichitro Welfare tenure">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 54%;"></span></span>
+                  <span class="tl-col-lbl">Boichitro</span>
+                </button>
+                <button type="button" class="tl-bar-col" data-tl-id="tl-7" data-accent="orange" aria-label="Future horizon">
+                  <span class="tl-col-track"><span class="tl-col-fill" style="height: 94%;"></span></span>
+                  <span class="tl-col-lbl">Future</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right: Domain Allocation Pie Chart + Legend -->
+          <div class="tl-panel tl-pie-panel">
+            <div class="tl-panel-head">
+              <span class="tl-panel-title">FOCUS ALLOCATION // SYSTEM SHARE</span>
+              <span class="tl-panel-sub">WEIGHTED DISTRIBUTION</span>
+            </div>
+
+            <div class="tl-pie-layout">
+              <div class="tl-pie-svg-wrap">
+                <svg class="tl-pie-svg" viewBox="0 0 220 220" role="img" aria-label="Timeline Focus Allocation Pie Chart">
+                  <g transform="rotate(-90 110 110)" fill="none" stroke-width="88">
+                    <!-- Circumference = 2 * pi * 50 = 314.16 -->
+                    <circle class="tl-pie-slice" data-tl-id="tl-1" data-accent="cyan" cx="110" cy="110" r="50" stroke-dasharray="50.27 263.89" stroke-dashoffset="0" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-2" data-accent="lime" cx="110" cy="110" r="50" stroke-dasharray="37.70 276.46" stroke-dashoffset="-50.27" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-3" data-accent="violet" cx="110" cy="110" r="50" stroke-dasharray="43.98 270.18" stroke-dashoffset="-87.97" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-4" data-accent="emerald" cx="110" cy="110" r="50" stroke-dasharray="56.55 257.61" stroke-dashoffset="-131.95" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-5" data-accent="amber" cx="110" cy="110" r="50" stroke-dasharray="37.70 276.46" stroke-dashoffset="-188.50" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-6" data-accent="crimson" cx="110" cy="110" r="50" stroke-dasharray="37.70 276.46" stroke-dashoffset="-226.20" />
+                    <circle class="tl-pie-slice" data-tl-id="tl-7" data-accent="orange" cx="110" cy="110" r="50" stroke-dasharray="50.26 263.90" stroke-dashoffset="-263.90" />
+                  </g>
+                  <circle cx="110" cy="110" r="16" fill="#0b0b0d" />
+                </svg>
+              </div>
+
+              <div class="tl-legend" role="list">
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-1" data-accent="cyan">
+                  <span class="lg-dot"></span><span class="lg-name">DB Developer (2024)</span><span class="lg-pct">16%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-2" data-accent="lime">
+                  <span class="lg-dot"></span><span class="lg-name">UrbanECO Living</span><span class="lg-pct">12%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-3" data-accent="violet">
+                  <span class="lg-dot"></span><span class="lg-name">Roots &amp; Radiance</span><span class="lg-pct">14%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-4" data-accent="emerald">
+                  <span class="lg-dot"></span><span class="lg-name">Sustainovate Lead</span><span class="lg-pct">18%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-5" data-accent="amber">
+                  <span class="lg-dot"></span><span class="lg-name">RaQuadrent Energy</span><span class="lg-pct">12%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-6" data-accent="crimson">
+                  <span class="lg-dot"></span><span class="lg-name">Boichitro Treasurer</span><span class="lg-pct">12%</span>
+                </button>
+                <button type="button" class="tl-legend-item" role="listitem" data-tl-id="tl-7" data-accent="orange">
+                  <span class="lg-dot"></span><span class="lg-name">Long-Term Frontier</span><span class="lg-pct">16%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domains-cta-row">
+        <div class="domains-cta-meta">
+          <span class="cta-code">/var/log/chronology</span>
+          <span class="cta-meta">2024 FOUNDATION → FIELD LEADERSHIP → LONG-TERM ARCHITECTURE</span>
+        </div>
+        <button type="button" class="liquid-cta" id="exploreTimelineBtn">
+          <span class="cta-sheen" aria-hidden="true"></span>
+          <span>Explore Full Chronology &amp; Milestones</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED WHITE ROOTS & RADIANCE PLAN STRIP (SEPARATING /timeline & /builds) -->
+  <section id="rootsRadianceStrip" class="roots-radiance-strip" aria-label="Roots and Radiance Plan">
+    <!-- Monochrome Organic Waves, Cultural Mandalas, Botanical & Global Heritage Backdrop -->
+    <div class="roots-heritage-backdrop" aria-hidden="true">
+      <div class="roots-radiance-glow"></div>
+      <svg class="roots-heritage-svg" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="rootsSunHalo" cx="50%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#09090b" stop-opacity="0.11" />
+            <stop offset="55%" stop-color="#09090b" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Cultural geometric diamond/chevron textile weave pattern -->
+          <pattern id="rootsTribalWeave" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 0 12 L 12 0 L 24 12 L 12 24 Z" stroke="rgba(9,9,11,0.34)" stroke-width="1.25" fill="none" />
+            <circle cx="12" cy="12" r="2.3" fill="rgba(9,9,11,0.28)" />
+          </pattern>
+
+          <!-- Concentric Mandala Medallion Symbol -->
+          <g id="rootsMandala">
+            <circle cx="0" cy="0" r="34" stroke="rgba(9,9,11,0.38)" stroke-width="1.8" />
+            <circle cx="0" cy="0" r="26" stroke="rgba(9,9,11,0.32)" stroke-width="3.4" stroke-dasharray="3 3" />
+            <circle cx="0" cy="0" r="18" stroke="rgba(9,9,11,0.38)" stroke-width="1.4" />
+            <circle cx="0" cy="0" r="10" stroke="rgba(9,9,11,0.42)" stroke-width="2.2" />
+            <circle cx="0" cy="0" r="3.8" fill="rgba(9,9,11,0.42)" />
+          </g>
+
+          <!-- Hand-inked Brush Ring Symbol -->
+          <g id="rootsBrushRing">
+            <circle cx="0" cy="0" r="40" stroke="rgba(9,9,11,0.34)" stroke-width="2.6" stroke-dasharray="48 7 18 5 32 6" />
+            <circle cx="1" cy="-1" r="34" stroke="rgba(9,9,11,0.26)" stroke-width="1.5" stroke-dasharray="28 8 44 6" />
+            <circle cx="-1" cy="1" r="28" stroke="rgba(9,9,11,0.28)" stroke-width="1.2" stroke-dasharray="16 6 24 4" />
+          </g>
+        </defs>
+
+        <!-- 1. Soft upper radiance sun halo -->
+        <rect x="0" y="0" width="1440" height="280" fill="url(#rootsSunHalo)" />
+
+        <!-- 2. Layered Organic Peaks / Earth Dunes Silhouette -->
+        <path d="M 480 232 C 560 198, 632 162, 694 118 C 722 152, 742 158, 782 106 C 816 146, 868 158, 922 122 C 974 168, 1044 196, 1146 218 L 1146 280 L 480 280 Z" fill="rgba(9,9,11,0.12)" />
+        <path d="M 1110 218 C 1184 186, 1264 150, 1344 134 C 1384 146, 1416 168, 1440 184 L 1440 280 L 1110 280 Z" fill="rgba(9,9,11,0.14)" />
+
+        <!-- 3. Upper-Right Monochrome World Map Continents Silhouette -->
+        <g fill="rgba(9,9,11,0.24)">
+          <!-- North & South America stylized -->
+          <path d="M 1134 38 L 1164 34 L 1182 48 L 1168 62 L 1152 60 L 1142 74 L 1158 88 L 1172 102 L 1158 124 L 1148 118 L 1146 94 L 1132 76 L 1124 54 Z" />
+          <!-- Europe & Africa stylized -->
+          <path d="M 1196 36 L 1224 32 L 1236 46 L 1218 54 L 1204 52 Z M 1194 60 L 1228 58 L 1242 74 L 1234 98 L 1220 118 L 1208 114 L 1202 88 L 1188 74 Z" />
+          <!-- Asia & Oceania stylized -->
+          <path d="M 1238 30 L 1296 28 L 1326 42 L 1312 64 L 1290 76 L 1268 78 L 1252 68 L 1240 52 Z M 1298 92 L 1322 90 L 1330 104 L 1314 114 L 1296 106 Z" />
+        </g>
+
+        <!-- Right Horizon Heritage Spire / Sunburst Palm -->
+        <g stroke="rgba(9,9,11,0.32)" stroke-width="1.6" stroke-linecap="round">
+          <path d="M 1394 174 L 1394 56" stroke-width="2.6" />
+          <path d="M 1394 56 L 1378 44 M 1394 56 L 1394 36 M 1394 56 L 1410 44 M 1394 56 L 1414 58 M 1394 56 L 1408 72 M 1394 56 L 1380 72 M 1394 56 L 1374 58" />
+        </g>
+
+        <!-- 4. Left Botanical Foliage & Organic Rooted Sprout Motif -->
+        <g fill="rgba(9,9,11,0.26)">
+          <path d="M -20 74 C 72 62, 168 88, 258 142 C 186 118, 92 108, -20 124 Z" />
+          <path d="M -16 108 C 56 102, 134 126, 204 168 C 138 148, 62 142, -16 154 Z" opacity="0.75" />
+          <!-- Organic sprouting root motif (left-center) -->
+          <path d="M 510 198 C 504 172, 492 156, 480 148 C 494 150, 504 158, 510 170 C 516 152, 532 138, 550 134 C 534 148, 524 166, 522 198 Z" />
+          <circle cx="484" cy="144" r="5" />
+          <circle cx="308" cy="112" r="22" opacity="0.82" />
+        </g>
+
+        <!-- Stylized Heritage Architectural Silhouette (Right Valley) -->
+        <path d="M 1038 228 L 1038 188 L 1054 188 L 1054 176 L 1072 176 L 1072 162 L 1088 162 L 1088 176 L 1106 176 L 1106 196 L 1122 196 L 1122 228 Z" fill="rgba(9,9,11,0.22)" />
+
+        <!-- 5. Cultural Mandalas, Ink Rings & Floating Monochrome Orbs -->
+        <use href="#rootsMandala" x="404" y="226" />
+        <use href="#rootsMandala" x="108" y="256" transform="scale(1.25)" />
+        <use href="#rootsBrushRing" x="836" y="218" />
+        <use href="#rootsBrushRing" x="1012" y="228" transform="scale(0.82)" />
+
+        <g fill="rgba(9,9,11,0.2)">
+          <circle cx="662" cy="176" r="13" />
+          <circle cx="892" cy="154" r="11" />
+          <circle cx="988" cy="174" r="7" />
+          <circle cx="1016" cy="156" r="5" />
+          <circle cx="1044" cy="144" r="9" />
+          <circle cx="1096" cy="146" r="8" />
+          <circle cx="1124" cy="156" r="10" />
+          <circle cx="478" cy="136" r="8" />
+        </g>
+
+        <!-- 6. Sweeping Bottom Heritage Wave Ribbons & Tribal Weave Bands -->
+        <!-- Primary sweeping dark-ink wave band -->
+        <path d="M -20 212 C 180 174, 420 194, 680 236 C 930 278, 1180 226, 1460 172 L 1460 280 L -20 280 Z" fill="rgba(9,9,11,0.21)" />
+        <!-- Geometric woven diamond/chevron ribbon tucked into the lower sweep -->
+        <path d="M 380 232 C 620 254, 920 268, 1460 198 L 1460 280 L 380 280 Z" fill="url(#rootsTribalWeave)" opacity="0.92" />
+        <!-- Crisp undulating ribbon crest & secondary charcoal wave -->
+        <path d="M -20 184 C 210 156, 460 206, 740 244 C 990 278, 1220 234, 1460 190" stroke="rgba(9,9,11,0.38)" stroke-width="5" />
+        <path d="M -20 224 C 230 188, 490 224, 770 256 C 1030 284, 1240 246, 1460 212" stroke="rgba(9,9,11,0.34)" stroke-width="2.5" stroke-dasharray="10 6" />
+        <path d="M -20 248 C 260 212, 540 242, 820 266 C 1060 286, 1260 258, 1460 234" stroke="rgba(9,9,11,0.28)" stroke-width="8" />
+        <path d="M 44 270 C 290 232, 560 252, 860 272 C 1100 288, 1290 266, 1460 248" stroke="rgba(9,9,11,0.22)" stroke-width="1.8" />
+      </svg>
+      <div class="roots-heritage-scrim"></div>
+    </div>
+
+    <div class="role-spec-container roots-strip-foreground">
+      <div class="roots-head-row">
+        <div class="roots-strip-copy">
+          <span class="roots-kicker">VISION // ROOTS &amp; RADIANCE PLAN</span>
+          <h3 class="roots-title">
+            Roots &amp; Radiance.
+            <span>Technology Serving Living Ecosystems &amp; Heritage.</span>
+          </h3>
+        </div>
+
+        <div class="roots-strip-action">
+          <button type="button" class="strip-cta-dark" id="exploreRootsBtn">
+            <span>Open Roots &amp; Radiance</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <span class="roots-btn-meta">LONG-HORIZON PLAN // SPEC COMING SOON</span>
+        </div>
+      </div>
+
+      <div class="roots-strip-pillars">
+        <div class="roots-pillar">
+          <strong>SYSTEMS</strong>
+          <span>Resilient Data Infra &amp; Frontier Compute</span>
+        </div>
+        <div class="roots-pillar">
+          <strong>CIRCULARITY</strong>
+          <span>Waste Optimization &amp; Low-Carbon Cloud</span>
+        </div>
+        <div class="roots-pillar">
+          <strong>HERITAGE</strong>
+          <span>OAIS Preservation &amp; Cultural Stewardship</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: /builds — ALTERNATING ENGINEERING CASE STUDIES OVERVIEW -->
+  <section id="builds" class="builds-section">
+    <div class="builds-shell">
+      <div class="domains-header-grid">
+        <div class="domains-header">
+          <div class="kernel-line" style="margin-bottom: 14px;">
+            <span class="kernel-ts">[ 0.214500 ]</span>
+            <span class="kernel-mod">src/builds:</span>
+            <span class="kernel-msg">engineering_works :: overview</span>
+          </div>
+          <h2 class="domains-headline">
+            <span class="headline-liquid">Engineering Works.</span>
+            <span class="headline-sub">Systems &amp; Prototypes.</span>
+          </h2>
+          <p class="domains-lead">
+            Selected architectures across trusted data pipelines, bare-metal kernels, hybrid quantum–classical engines, and sustainable heritage infrastructure.
+          </p>
+        </div>
+
+        <aside class="domains-telemetry-card" aria-label="Builds Catalog Summary">
+          <div class="telemetry-head">
+            <span class="telemetry-dot"></span>
+            <span>REPO_INDEX // /BUILDS</span>
+            <span class="telemetry-badge">4 TRACKS · 17 SYSTEMS</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="t-label">TRUSTED DATA &amp; AI</span>
+              <span class="t-val">7 Platforms</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">SYSTEMS KERNELS</span>
+              <span class="t-val">OS · LSM · Retrieval</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">QUANTUM R&amp;D</span>
+              <span class="t-val">Encoding · Hybrid DB · Q-OS</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="t-label">SUSTAINABILITY</span>
+              <span class="t-val">OAIS · Green Compute</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="builds-list">
+        <!-- BUILD 01: Trusted Data Infrastructure for Responsible AI -->
+        <article class="build-row" data-accent="cyan">
+          <div class="build-copy">
+            <span class="build-kicker">BUILD 01 // TRUSTED DATA INFRA FOR RESPONSIBLE AI</span>
+            <h3>Real-Time Streaming, Governance &amp; Federated AI</h3>
+            <p>
+              End-to-end data backbones covering real-time distributed processing, automated orchestration, synthetic data generation, privacy-preserving federated learning, quality observability, and metrics aggregation.
+            </p>
+            <div class="build-chips">
+              <span>Stream Processing</span>
+              <span>Synthetic Engine</span>
+              <span>Federated ML</span>
+              <span>Governance</span>
+            </div>
+            <button type="button" class="build-read-btn">→ Read more</button>
+          </div>
+
+          <div class="build-visual-wrap">
+            <div class="build-offset-frame" aria-hidden="true"></div>
+            <div class="build-preview-card">
+              <div class="bp-topbar">
+                <span class="bp-dot"></span>
+                <span>DATA_INFRA // 7_MODULES_ACTIVE</span>
+                <span>SLA 99.98%</span>
+              </div>
+              <div class="build-panes">
+                <div class="bp-pane">
+                  <span class="bp-lbl">STREAM_BUS</span>
+                  <strong>120k ev/s</strong>
+                  <span class="bp-bar"><i style="width: 84%;"></i></span>
+                  <small>Backpressure OK</small>
+                </div>
+                <div class="bp-pane is-featured">
+                  <span class="bp-lbl">FEDERATED_ML</span>
+                  <strong>ε = 0.8 DP</strong>
+                  <span class="bp-bar"><i style="width: 92%;"></i></span>
+                  <small>Zero Raw Leak</small>
+                </div>
+                <div class="bp-pane">
+                  <span class="bp-lbl">GOVERNANCE</span>
+                  <strong>100% Audit</strong>
+                  <span class="bp-bar"><i style="width: 78%;"></i></span>
+                  <small>Schema Verified</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BUILD 02: Systems Engineering Projects -->
+        <article class="build-row is-reversed" data-accent="amber">
+          <div class="build-copy">
+            <span class="build-kicker">BUILD 02 // SYSTEMS ENGINEERING</span>
+            <h3>Custom OS Kernel, Storage Engine &amp; Distributed Store</h3>
+            <p>
+              Low-level systems built from first principles: a custom OS kernel with interrupt/MMU control, an ACID-compliant LSM/WAL database storage engine, and a fault-tolerant distributed retrieval cluster.
+            </p>
+            <div class="build-chips">
+              <span>Custom OS Kernel</span>
+              <span>LSM &amp; WAL Engine</span>
+              <span>Distributed Storage</span>
+            </div>
+            <button type="button" class="build-read-btn">→ Read more</button>
+          </div>
+
+          <div class="build-visual-wrap">
+            <div class="build-offset-frame" aria-hidden="true"></div>
+            <div class="build-preview-card">
+              <div class="bp-topbar">
+                <span class="bp-dot"></span>
+                <span>KERNEL_RUNTIME // RING-0_TO_DISK</span>
+                <span>p99 &lt; 1.8ms</span>
+              </div>
+              <div class="build-panes">
+                <div class="bp-pane">
+                  <span class="bp-lbl">OS_KERNEL</span>
+                  <strong>x86_64</strong>
+                  <span class="bp-bar"><i style="width: 88%;"></i></span>
+                  <small>Paging + IRQ</small>
+                </div>
+                <div class="bp-pane is-featured">
+                  <span class="bp-lbl">STORAGE_ENG</span>
+                  <strong>LSM + WAL</strong>
+                  <span class="bp-bar"><i style="width: 94%;"></i></span>
+                  <small>Crash Safe</small>
+                </div>
+                <div class="bp-pane">
+                  <span class="bp-lbl">DIST_STORE</span>
+                  <strong>Raft 3/3</strong>
+                  <span class="bp-bar"><i style="width: 82%;"></i></span>
+                  <small>Quorum Lock</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BUILD 03: Quantum Research Projects -->
+        <article class="build-row" data-accent="violet">
+          <div class="build-copy">
+            <span class="build-kicker">BUILD 03 // QUANTUM RESEARCH ARCHITECTURE</span>
+            <h3>Quantum Data Models, Hybrid DB &amp; Q-OS</h3>
+            <p>
+              Experimental quantum–classical computing stack spanning structured quantum data encoding, quantum-aware indexing and hashing, a hybrid database execution engine, and Q-OS resource scheduling.
+            </p>
+            <div class="build-chips">
+              <span>Quantum Encoding</span>
+              <span>Quantum Indexing</span>
+              <span>Hybrid DB</span>
+              <span>Q-OS</span>
+            </div>
+            <button type="button" class="build-read-btn">→ Read more</button>
+          </div>
+
+          <div class="build-visual-wrap">
+            <div class="build-offset-frame" aria-hidden="true"></div>
+            <div class="build-preview-card">
+              <div class="bp-topbar">
+                <span class="bp-dot"></span>
+                <span>Q_STACK // HYBRID_EXECUTION</span>
+                <span>|ψ⟩ READY</span>
+              </div>
+              <div class="build-panes">
+                <div class="bp-pane">
+                  <span class="bp-lbl">DATA_MODEL</span>
+                  <strong>Amp-Enc</strong>
+                  <span class="bp-bar"><i style="width: 76%;"></i></span>
+                  <small>Q-Hash Index</small>
+                </div>
+                <div class="bp-pane is-featured">
+                  <span class="bp-lbl">HYBRID_DB</span>
+                  <strong>SQL + QPU</strong>
+                  <span class="bp-bar"><i style="width: 86%;"></i></span>
+                  <small>Dual Planner</small>
+                </div>
+                <div class="bp-pane">
+                  <span class="bp-lbl">Q-OS_SCHED</span>
+                  <strong>T2 Guard</strong>
+                  <span class="bp-bar"><i style="width: 80%;"></i></span>
+                  <small>Gate Arbiter</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BUILD 04: Sustainability, Culture & Heritage Projects -->
+        <article class="build-row is-reversed" data-accent="emerald">
+          <div class="build-copy">
+            <span class="build-kicker">BUILD 04 // SUSTAINABILITY &amp; HERITAGE</span>
+            <h3>Digital Cultural Heritage &amp; Green Computing Infra</h3>
+            <p>
+              Engineering grounded in Roots &amp; Radiance: open provenance infrastructure for digital cultural heritage, carbon-aware compute scheduling, and intelligent long-horizon OAIS preservation systems.
+            </p>
+            <div class="build-chips">
+              <span>Heritage Data Infra</span>
+              <span>Green Compute</span>
+              <span>OAIS Archival</span>
+            </div>
+            <button type="button" class="build-read-btn">→ Read more</button>
+          </div>
+
+          <div class="build-visual-wrap">
+            <div class="build-offset-frame" aria-hidden="true"></div>
+            <div class="build-preview-card">
+              <div class="bp-topbar">
+                <span class="bp-dot"></span>
+                <span>ROOTS_INFRA // ARCHIVE_NET</span>
+                <span>-38% kWh</span>
+              </div>
+              <div class="build-panes">
+                <div class="bp-pane">
+                  <span class="bp-lbl">HERITAGE_DB</span>
+                  <strong>Provenance</strong>
+                  <span class="bp-bar"><i style="width: 90%;"></i></span>
+                  <small>Open Catalog</small>
+                </div>
+                <div class="bp-pane is-featured">
+                  <span class="bp-lbl">GREEN_CLOUD</span>
+                  <strong>Carbon-Opt</strong>
+                  <span class="bp-bar"><i style="width: 88%;"></i></span>
+                  <small>Low Energy</small>
+                </div>
+                <div class="bp-pane">
+                  <span class="bp-lbl">PRESERVATION</span>
+                  <strong>OAIS Spec</strong>
+                  <span class="bp-bar"><i style="width: 85%;"></i></span>
+                  <small>SHA Verified</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="domains-cta-row">
+        <div class="domains-cta-meta">
+          <span class="cta-code">/src/builds</span>
+          <span class="cta-meta">4 ENGINEERING TRACKS · 17 COMPLETE CASE STUDIES</span>
+        </div>
+        <button type="button" class="liquid-cta" id="exploreBuildsBtn">
+          <span class="cta-sheen" aria-hidden="true"></span>
+          <span>Explore All 17 Builds &amp; Case Studies</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: /interface — FINAL CONTACTS & FOOTER -->
+  <section id="interface" class="interface-section">
+    <!-- Full-segment atmospheric monochrome keyboard + cursor backlight + vertical grid -->
+    <div class="interface-kb-backdrop" aria-hidden="true">
+      <div class="banner-spotlight"></div>
+      <svg class="banner-keycaps" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kbCapTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22222a" />
+            <stop offset="100%" stop-color="#131318" />
+          </linearGradient>
+        </defs>
+
+        <!-- Row 0: Function Strip -->
+        <g font-family="'JetBrains Mono', monospace" font-size="10" fill="rgba(255,255,255,0.28)">
+          <g><rect x="20" y="18" width="84" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="25" y="21" width="74" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="38" y="39">ESC</text></g>
+          <g><rect x="116" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="121" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="134" y="39">F1</text></g>
+          <g><rect x="214" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="219" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="232" y="39">F2</text></g>
+          <g><rect x="312" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="317" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="330" y="39">F3</text></g>
+          <g><rect x="410" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="415" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="428" y="39">F4</text></g>
+          <g><rect x="508" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="513" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="526" y="39">F5</text></g>
+          <g><rect x="606" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="611" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="624" y="39">F6</text></g>
+          <g><rect x="704" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="709" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="722" y="39">F7</text></g>
+          <g><rect x="802" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="807" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="820" y="39">F8</text></g>
+          <g><rect x="900" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="905" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="918" y="39">F9</text></g>
+          <g><rect x="998" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="1003" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="1016" y="39">F10</text></g>
+          <g><rect x="1096" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="1101" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="1114" y="39">F11</text></g>
+          <g><rect x="1194" y="18" width="86" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.12)"/><rect x="1199" y="21" width="76" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.11)"/><text x="1212" y="39">F12</text></g>
+          <g><rect x="1292" y="18" width="128" height="46" rx="8" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="1297" y="21" width="118" height="36" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="1312" y="39">SYS_BOOT</text></g>
+        </g>
+
+        <!-- Row 1: Number Row -->
+        <g font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(255,255,255,0.34)">
+          <g><rect x="20" y="80" width="82" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="26" y="84" width="70" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="40" y="106">~</text></g>
+          <g><rect x="114" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="120" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="134" y="106">1</text></g>
+          <g><rect x="210" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="216" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="230" y="106">2</text></g>
+          <g><rect x="306" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="312" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="326" y="106">3</text></g>
+          <g><rect x="402" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="408" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="422" y="106">4</text></g>
+          <g><rect x="498" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="504" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="518" y="106">5</text></g>
+          <g><rect x="594" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="600" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="614" y="106">6</text></g>
+          <g><rect x="690" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="696" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="710" y="106">7</text></g>
+          <g><rect x="786" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="792" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="806" y="106">8</text></g>
+          <g><rect x="882" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="888" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="902" y="106">9</text></g>
+          <g><rect x="978" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="984" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="998" y="106">0</text></g>
+          <g><rect x="1074" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1080" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1094" y="106">-</text></g>
+          <g><rect x="1170" y="80" width="84" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1176" y="84" width="72" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1190" y="106">=</text></g>
+          <g><rect x="1266" y="80" width="154" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.18)"/><rect x="1272" y="84" width="142" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.16)"/><text x="1324" y="106">BACKSPACE</text></g>
+        </g>
+
+        <!-- Row 2: QWERTY Row -->
+        <g font-family="'JetBrains Mono', monospace" font-size="11.5" fill="rgba(255,255,255,0.34)">
+          <g><rect x="20" y="166" width="122" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.18)"/><rect x="26" y="170" width="110" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.16)"/><text x="40" y="194">TAB</text></g>
+          <g><rect x="154" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="160" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="174" y="194">Q</text></g>
+          <g><rect x="252" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="258" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="272" y="194">W</text></g>
+          <g><rect x="350" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="356" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="370" y="194">E</text></g>
+          <g><rect x="448" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="454" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="468" y="194">R</text></g>
+          <g><rect x="546" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="552" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="566" y="194">T</text></g>
+          <g><rect x="644" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="650" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="664" y="194">Y</text></g>
+          <g><rect x="742" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="748" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="762" y="194">U</text></g>
+          <g><rect x="840" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="846" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="860" y="194">I</text></g>
+          <g><rect x="938" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="944" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="958" y="194">O</text></g>
+          <g><rect x="1036" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1042" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1056" y="194">P</text></g>
+          <g><rect x="1134" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1140" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1154" y="194">[</text></g>
+          <g><rect x="1232" y="166" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1238" y="170" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1252" y="194">]</text></g>
+          <g><rect x="1330" y="166" width="90" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.18)"/><rect x="1336" y="170" width="78" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.16)"/><text x="1350" y="194">\</text></g>
+        </g>
+
+        <!-- Row 3: Home Row -->
+        <g font-family="'JetBrains Mono', monospace" font-size="11.5" fill="rgba(255,255,255,0.34)">
+          <g><rect x="20" y="254" width="148" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.18)"/><rect x="26" y="258" width="136" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.16)"/><text x="40" y="282">CAPS</text></g>
+          <g><rect x="180" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="186" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="200" y="282">A</text></g>
+          <g><rect x="278" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="284" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="298" y="282">S</text></g>
+          <g><rect x="376" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="382" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="396" y="282">D</text></g>
+          <g><rect x="474" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="480" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="494" y="282">F</text></g>
+          <g><rect x="572" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="578" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="592" y="282">G</text></g>
+          <g><rect x="670" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="676" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="690" y="282">H</text></g>
+          <g><rect x="768" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="774" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="788" y="282">J</text></g>
+          <g><rect x="866" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="872" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="886" y="282">K</text></g>
+          <g><rect x="964" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="970" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="984" y="282">L</text></g>
+          <g><rect x="1062" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1068" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1082" y="282">;</text></g>
+          <g><rect x="1160" y="254" width="86" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1166" y="258" width="74" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.15)"/><text x="1180" y="282">'</text></g>
+          <g><rect x="1258" y="254" width="162" height="74" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.20)"/><rect x="1264" y="258" width="150" height="60" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.18)"/><text x="1340" y="282">RETURN</text></g>
+        </g>
+
+        <!-- Row 4: Shift & Z-Row -->
+        <g font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(255,255,255,0.32)">
+          <g><rect x="20" y="342" width="194" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="26" y="346" width="182" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.14)"/><text x="40" y="370">SHIFT</text></g>
+          <g><rect x="226" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="232" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="246" y="370">Z</text></g>
+          <g><rect x="324" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="330" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="344" y="370">X</text></g>
+          <g><rect x="422" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="428" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="442" y="370">C</text></g>
+          <g><rect x="520" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="526" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="540" y="370">V</text></g>
+          <g><rect x="618" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="624" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="638" y="370">B</text></g>
+          <g><rect x="716" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="722" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="736" y="370">N</text></g>
+          <g><rect x="814" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="820" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="834" y="370">M</text></g>
+          <g><rect x="912" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="918" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="932" y="370">,</text></g>
+          <g><rect x="1010" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="1016" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="1030" y="370">.</text></g>
+          <g><rect x="1108" y="342" width="86" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="1114" y="346" width="74" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.13)"/><text x="1128" y="370">/</text></g>
+          <g><rect x="1206" y="342" width="214" height="72" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.16)"/><rect x="1212" y="346" width="202" height="58" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.14)"/><text x="1352" y="370">SHIFT</text></g>
+        </g>
+
+        <!-- Row 5: Modifier & Spacebar Row -->
+        <g font-family="'JetBrains Mono', monospace" font-size="10.5" fill="rgba(255,255,255,0.28)">
+          <g><rect x="20" y="428" width="112" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="26" y="432" width="100" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="40" y="454">CTRL</text></g>
+          <g><rect x="144" y="428" width="104" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="150" y="432" width="92" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="164" y="454">OPT</text></g>
+          <g><rect x="260" y="428" width="128" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="266" y="432" width="116" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="280" y="454">CMD</text></g>
+          <g><rect x="400" y="428" width="540" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="406" y="432" width="528" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="644" y="454" letter-spacing="4">SPACE</text></g>
+          <g><rect x="952" y="428" width="128" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="958" y="432" width="116" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="972" y="454">CMD</text></g>
+          <g><rect x="1092" y="428" width="104" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="1098" y="432" width="92" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="1112" y="454">FN</text></g>
+          <g><rect x="1208" y="428" width="212" height="68" rx="9" fill="#0b0b0e" stroke="rgba(255,255,255,0.14)"/><rect x="1214" y="432" width="200" height="54" rx="6" fill="url(#kbCapTop)" stroke="rgba(255,255,255,0.12)"/><text x="1348" y="454">CTRL</text></g>
+        </g>
+      </svg>
+      <canvas id="interfaceLiquidCanvas" class="interface-liquid-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="interface-banner" id="interfaceBanner">
+      <div class="interface-header-shell">
+        <div class="domains-header-grid">
+          <div class="domains-header">
+            <div class="kernel-line" style="margin-bottom: 14px;">
+              <span class="kernel-ts">[ 0.256800 ]</span>
+              <span class="kernel-mod">net/interface:</span>
+              <span class="kernel-msg">establish_connection :: home</span>
+            </div>
+            <h2 class="domains-headline">
+              <span class="headline-liquid">Contacts.</span>
+              <span class="headline-sub">Establish a Connection.</span>
+            </h2>
+            <p class="domains-lead">
+              HOME _ /INTERFACE — Move your cursor across the keyboard field or stage a direct transmission below.
+            </p>
+          </div>
+
+          <aside class="domains-telemetry-card" aria-label="Interface Connection Telemetry">
+            <div class="telemetry-head">
+              <span class="telemetry-dot"></span>
+              <span>NET_LINK // /INTERFACE</span>
+              <span class="telemetry-badge">ONLINE</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="t-label">CHANNELS</span>
+                <span class="t-val">Direct Mail · Form</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-label">PROFILES</span>
+                <span class="t-val">GitHub · LinkedIn</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-label">BACKDROP</span>
+                <span class="t-val">Liquid Ripple Field</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="t-label">TIMEZONE</span>
+                <span class="t-val">UTC +05:30 (IST)</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="interface-shell">
+      <div class="interface-grid">
+        <!-- Left Minimalist Underline Form Card -->
+        <div class="contact-form-card">
+          <h3>Drop a Line</h3>
+          <p class="form-note">Your email address stays private. Required fields are marked *</p>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <label class="line-field">
+              <span class="field-lbl">Your Name *</span>
+              <input type="text" id="contactName" name="name" placeholder="e.g. Alex Rivera" required />
+            </label>
+
+            <label class="line-field">
+              <span class="field-lbl">Your Email *</span>
+              <input type="email" id="contactEmail" name="email" placeholder="alex@organization.org" required />
+            </label>
+
+            <label class="line-field">
+              <span class="field-lbl">Topic / Collaboration Scope</span>
+              <input type="text" id="contactTopic" name="topic" placeholder="Data Infrastructure · Research · Heritage · Role" />
+            </label>
+
+            <label class="line-field">
+              <span class="field-lbl">Your Message *</span>
+              <textarea id="contactMessage" name="message" rows="3" placeholder="Tell me about the system, research problem, or initiative..." required></textarea>
+            </label>
+
+            <div class="form-submit-row">
+              <button type="submit" class="circle-cta" id="contactSubmitBtn">
+                <span class="circle-dot" aria-hidden="true"></span>
+                <span class="circle-label">GET IN TOUCH</span>
+              </button>
+              <span class="form-status" id="contactFormStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Direct Contact & Collaboration Summary -->
+        <div class="contact-info-col">
+          <span class="contact-kicker">OUR CONTACTS // INTERFACE</span>
+          <h3 class="contact-headline">
+            Let’s Start Working.
+            <span>Get in Touch with Me.</span>
+          </h3>
+          <p class="contact-desc">
+            Open for conversations around data infrastructure engineering, distributed systems, interdisciplinary quantum research, sustainable innovation, cultural heritage initiatives, and strategic engineering engagements.
+          </p>
+
+          <div class="contact-details">
+            <div class="c-detail-item">
+              <span class="c-lbl">DIRECT MAIL</span>
+              <a href="mailto:gourab.karmakar@proton.me" class="c-val">gourab.karmakar@proton.me</a>
+            </div>
+            <div class="c-detail-item">
+              <span class="c-lbl">BASE &amp; TIMEZONE</span>
+              <span class="c-val">Kolkata, India · UTC +05:30 (IST)</span>
+            </div>
+            <div class="c-detail-item">
+              <span class="c-lbl">ETHOS &amp; IDENTITY</span>
+              <span class="c-val">Roots &amp; Radiance · Data Infra &amp; Systems</span>
+            </div>
+          </div>
+
+          <div class="contact-social-row">
+            <a href="https://github.com/gourabkarmakar" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/gourab-karmakar" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <button type="button" class="contact-link-pill" id="interfaceCvBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <span>Download CV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL FOOTER BAR -->
+      <footer class="site-footer" aria-label="Portfolio Footer">
+        <div class="footer-brand">
+          <strong>GOURAB KARMAKAR</strong>
+          <span>Engineering the Future. Preserving the Roots.</span>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Quick Links">
+          <a href="#genesis">/genesis</a>
+          <a href="#whoami">/whoami</a>
+          <a href="#domains">/domains</a>
+          <a href="#research">/research</a>
+          <a href="#timeline">/timeline</a>
+          <a href="#builds">/builds</a>
+          <a href="#interface">/interface</a>
+        </nav>
+
+        <div class="footer-meta">
+          <span>© 2026 FrostyFalcon</span>
+          <a href="#genesis" class="footer-top-link">↑ TOP</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
   <div class="upcoming-toast" id="upcomingToast" hidden role="status" aria-live="polite"></div>
 
   <script src="audio-engine.js"></script>
   <script src="hero-canvas.js"></script>
   <script src="whoami-canvas.js"></script>
+  <script src="domains-canvas.js"></script>
+  <script src="research-canvas.js"></script>
+  <script src="interface-canvas.js"></script>
   <script src="intro.js"></script>
   <script src="hero-page.js"></script>
 </body>
