@@ -44,8 +44,8 @@
   function handleTelemetry({ px, py, w, h, phi, active }) {
     if (hudCoords) {
       hudCoords.textContent = active
-        ? `GRAVITY PULL · X ${(px / w).toFixed(2)} · Y ${(py / h).toFixed(2)}`
-        : 'GRAVITY FIELD ACTIVE · TOUCH TO ILLUMINATE';
+        ? `FIELD LOCK · X ${(px / w).toFixed(2)} · Y ${(py / h).toFixed(2)}`
+        : 'SIGNAL FIELD ACTIVE · MOVE OR CLICK TO ILLUMINATE';
     }
     if (livePhiValue && phi !== undefined) livePhiValue.textContent = phi;
     if (rulerMarkerX) rulerMarkerX.style.left = `${Math.max(0, Math.min(100, (px / w) * 100))}%`;
@@ -158,7 +158,9 @@
     contactForm.reset();
   });
 
-  // Scroll-spy for /genesis through /interface nav highlight
+  const navScrollProgress = document.getElementById('navScrollProgress');
+
+  // Scroll-spy for /genesis through /interface nav highlight + top scroll hairline
   function updateActiveNav() {
     const whoamiEl = document.getElementById('whoami');
     const domainsEl = document.getElementById('domains');
@@ -166,6 +168,11 @@
     const timelineEl = document.getElementById('timeline');
     const buildsEl = document.getElementById('builds');
     const interfaceEl = document.getElementById('interface');
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (navScrollProgress) {
+      const prog = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      navScrollProgress.style.setProperty('--scroll-prog', prog.toFixed(4));
+    }
     const probe = window.scrollY + 260;
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
 
@@ -189,6 +196,8 @@
     });
   }
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav, { passive: true });
+  updateActiveNav();
   document.querySelectorAll('[data-nav-target]').forEach((el) => {
     el.addEventListener('click', () => {
       if (mobileNav && !mobileNav.hidden) {

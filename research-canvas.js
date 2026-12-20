@@ -127,22 +127,25 @@
       }
     }
 
-    canvas.addEventListener('pointermove', (e) => {
+    const onPointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.active = true;
       targetColorMix = 1;
       if (vizRoot) vizRoot.classList.add('is-lit');
-    });
+    };
 
-    canvas.addEventListener('pointerleave', () => {
+    const onPointerLeave = () => {
       pointer.active = false;
       if (currentTrack === 'idle') {
         targetColorMix = 0;
         if (vizRoot) vizRoot.classList.remove('is-lit');
       }
-    });
+    };
+
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerleave', onPointerLeave);
 
     function mixColor(baseMono, accentRgb, mix, alpha) {
       const r = Math.round(baseMono + (accentRgb[0] - baseMono) * mix);
@@ -282,6 +285,8 @@
       destroy: () => {
         if (rafId) cancelAnimationFrame(rafId);
         window.removeEventListener('resize', resize);
+        canvas.removeEventListener('pointermove', onPointerMove);
+        canvas.removeEventListener('pointerleave', onPointerLeave);
         if (ro) ro.disconnect();
       },
     };

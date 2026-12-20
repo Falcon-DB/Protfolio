@@ -83,11 +83,7 @@
   function stepPhysics(dt, t) {
     const { w, h, cx, cy, pointer, attractor, cursorWake, shockwaves } = sim;
 
-    if (!sim.introPulseFired && t >= 1.1) {
-      sim.introPulseFired = true;
-      emitShockwave(cx, cy);
-    }
-
+    // Keep resting hero cleanly monochrome until cursor moves or clicks
     const goalX = pointer.active ? pointer.x : cx + Math.cos(t * 0.38) * Math.min(34, w * 0.035);
     const goalY = pointer.active ? pointer.y : cy + Math.sin(t * 0.46) * Math.min(26, h * 0.035);
     attractor.x += (goalX - attractor.x) * Math.min(1, dt * 8);
@@ -951,8 +947,12 @@
     ro.observe(mainCanvas.parentElement);
 
     const updatePointer = (clientX, clientY) => {
-      if (!sim) return;
+      if (!sim || document.body.classList.contains('intro-active')) return;
       const r = mainCanvas.getBoundingClientRect();
+      if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) {
+        sim.pointer.active = false;
+        return;
+      }
       const x = clientX - r.left;
       const y = clientY - r.top;
       sim.pointer.x = x;
@@ -962,6 +962,7 @@
       if (sim.cursorWake.length > 26) sim.cursorWake.shift();
     };
 
+    const heroEl = document.getElementById('genesis') || mainCanvas;
     const onMove = (e) => updatePointer(e.clientX, e.clientY);
     const onTouch = (e) => {
       if (e.touches && e.touches[0]) {
@@ -972,16 +973,16 @@
       if (sim) sim.pointer.active = false;
     };
     const onClick = (e) => {
-      if (!sim) return;
+      if (!sim || document.body.classList.contains('intro-active')) return;
       const r = mainCanvas.getBoundingClientRect();
       emitShockwave(e.clientX - r.left, e.clientY - r.top);
     };
 
-    window.addEventListener('pointermove', onMove);
-    mainCanvas.addEventListener('touchstart', onTouch, { passive: true });
-    mainCanvas.addEventListener('touchmove', onTouch, { passive: true });
-    mainCanvas.addEventListener('pointerleave', onLeave);
-    mainCanvas.addEventListener('click', onClick);
+    heroEl.addEventListener('pointermove', onMove);
+    heroEl.addEventListener('pointerleave', onLeave);
+    heroEl.addEventListener('touchstart', onTouch, { passive: true });
+    heroEl.addEventListener('touchmove', onTouch, { passive: true });
+    heroEl.addEventListener('click', onClick);
 
     let lastTime = performance.now();
     let isVisible = true;
@@ -1088,11 +1089,11 @@
     sim._cleanup = () => {
       io.disconnect();
       ro.disconnect();
-      window.removeEventListener('pointermove', onMove);
-      mainCanvas.removeEventListener('touchstart', onTouch);
-      mainCanvas.removeEventListener('touchmove', onTouch);
-      mainCanvas.removeEventListener('pointerleave', onLeave);
-      mainCanvas.removeEventListener('click', onClick);
+      heroEl.removeEventListener('pointermove', onMove);
+      heroEl.removeEventListener('pointerleave', onLeave);
+      heroEl.removeEventListener('touchstart', onTouch);
+      heroEl.removeEventListener('touchmove', onTouch);
+      heroEl.removeEventListener('click', onClick);
     };
   }
 
